@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JenjangHR — Peta Pengembangan Karier HR di Indonesia Berbasis Kompetensi SKKNI</title>
+<meta name="description" content="Asesmen mandiri kompetensi HR berbasis SKKNI No. 149/2020 dan KKNI MSDM (BNSP).">
+<style>
+:root{
+  --bg:#f7f5f2; --surface:#ffffff; --surface2:#f1eeea; --border:#e4dfd8;
+  --text:#1c1917; --muted:#6b6259; --faint:#a39b8f;
+  --accent:#0f766e; --accent-soft:#d8eeeb; --accent-text:#0b5d57;
+  --amber:#b45309; --amber-soft:#fdeed7;
+  --ok:#15803d; --ok-soft:#dcf2e3;
+  --shadow:0 1px 2px rgba(28,25,23,.05),0 3px 12px rgba(28,25,23,.05);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12100e; --surface:#1c1917; --surface2:#262220; --border:#37322d;
+    --text:#ece8e3; --muted:#a89f94; --faint:#746c62;
+    --accent:#2dd4bf; --accent-soft:#123f3a; --accent-text:#7ee8dc;
+    --amber:#fbbf24; --amber-soft:#3a2c10;
+    --ok:#4ade80; --ok-soft:#12331d;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 3px 12px rgba(0,0,0,.3);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;font-size:14px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+.app{max-width:1400px;margin:0 auto;padding:12px;display:grid;gap:12px;
+  grid-template-columns:250px minmax(380px,1fr) minmax(360px,430px);
+  grid-template-rows:auto minmax(0,1fr);
+  height:100vh}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:4px 6px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#0891b2);display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+.brand b{font-size:16px;letter-spacing:-.2px}
+.brand small{display:block;font-size:11px;color:var(--faint);font-weight:400;margin-top:-2px}
+.src-badge{font-size:11px;color:var(--faint);border:1px solid var(--border);border-radius:99px;padding:4px 10px;background:var(--surface)}
+.icon-btn{font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:6px 11px;transition:all .15s}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent-text)}
+.icon-btn.danger:hover{border-color:#dc2626;color:#dc2626}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);min-height:0}
+
+/* ============ sidebar ============ */
+.sidebar{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:0}
+.side-h{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--faint);margin:16px 0 8px}
+.side-h:first-child{margin-top:0}
+.big-status .roman{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.big-status .okc{font-size:13px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--border);font-size:13px}
+.kv:last-of-type{border-bottom:none}
+.kv .k{color:var(--muted)}
+.kv .v{font-weight:700}
+.cat{width:100%;text-align:left;padding:7px 8px;border-radius:9px;display:block;transition:background .12s}
+.cat:hover{background:var(--surface2)}
+.cat.active{background:var(--surface2);outline:1.5px solid var(--cat-c)}
+.cat .row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+.cat .nm{display:flex;align-items:center;gap:7px;min-width:0}
+.cat .dot{width:9px;height:9px;border-radius:3px;background:var(--cat-c);flex-shrink:0}
+.cat .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat .ct{color:var(--faint);font-weight:700;font-size:11.5px;flex-shrink:0}
+.cat .ct.full{color:var(--ok)}
+.cat .bar{height:4px;border-radius:3px;background:var(--surface2);margin-top:5px;overflow:hidden}
+.cat .bar i{display:block;height:100%;border-radius:3px;background:var(--cat-c);transition:width .3s}
+.role{padding:7px 8px;border-radius:9px;background:var(--surface2);margin-bottom:6px}
+.role .row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+.role .nm{font-weight:700;line-height:1.3}
+.role .ct{color:var(--accent-text);font-weight:800;font-size:12px;flex-shrink:0}
+.role .sub{font-size:10.5px;color:var(--faint);margin-top:1px}
+.role .bar{height:4px;border-radius:3px;background:var(--border);margin-top:5px;overflow:hidden}
+.role .bar i{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .3s}
+.role-empty{font-size:11.5px;color:var(--faint);padding:4px 2px;line-height:1.45}
+.side-note{margin-top:auto;padding-top:16px;font-size:10.5px;color:var(--faint);line-height:1.5}
+.side-note a{color:inherit}
+
+/* ============ center ============ */
+.center{padding:18px;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.center-head h2{font-size:17px;letter-spacing:-.2px;white-space:nowrap}
+.center-head span{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.wheel-wrap{flex:1;display:grid;place-items:center;min-height:300px;position:relative}
+.wheel-wrap svg{width:min(100%,484px);height:auto;display:block}
+.cat-label{font-size:10px;font-weight:700;cursor:pointer;opacity:.75;transition:opacity .15s}
+.cat-label:hover,.cat-label.sel{opacity:1;font-weight:800}
+.cell{cursor:pointer;transition:opacity .15s}
+.cell:hover{filter:brightness(1.08)}
+.cell.sel{stroke:var(--text);stroke-width:1.6}
+.hub-roman{font-size:34px;font-weight:800;fill:var(--text)}
+.hub-label{font-size:10px;font-weight:700;letter-spacing:1.2px;fill:var(--faint);text-transform:uppercase}
+.hub-sub{font-size:11px;fill:var(--muted)}
+.ring-label{font-size:10px;font-weight:800;fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.start-label{font-size:8px;letter-spacing:1.2px;fill:var(--accent-text)}
+.cell-check{font-size:12px;font-weight:800;fill:#fff;pointer-events:none}
+
+/* level strip */
+.lv-strip{display:flex;gap:6px;margin-top:8px}
+.lv-seg{flex:1;border-radius:9px;border:1.5px solid var(--border);padding:7px 9px;text-align:left;transition:all .15s;background:var(--surface)}
+.lv-seg:hover{border-color:var(--accent)}
+.lv-seg.target{border-color:var(--accent);background:var(--accent-soft)}
+.lv-seg .t{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700}
+.lv-seg .t small{color:var(--faint);font-weight:600}
+.lv-seg .bar{height:4px;border-radius:3px;background:var(--surface2);margin-top:5px;overflow:hidden}
+.lv-seg .bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.lv-seg.full .bar i{background:var(--ok)}
+.lv-seg.full .t small{color:var(--ok)}
+
+/* ============ right detail ============ */
+.detail{display:flex;flex-direction:column;min-height:0}
+.detail-head{padding:18px 20px 14px;border-bottom:1px solid var(--border)}
+.detail-head .cat-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--surface2);color:var(--muted)}
+.detail-head .cat-chip .dot{width:8px;height:8px;border-radius:3px;background:var(--cat-c)}
+.detail-head h3{font-size:18px;letter-spacing:-.3px;margin-top:7px}
+.detail-head .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.detail-body{overflow-y:auto;padding:10px 14px 16px;flex:1}
+
+.unit{border:1px solid var(--border);border-radius:11px;margin:8px 4px;overflow:hidden;transition:border-color .15s;background:var(--surface)}
+.unit.complete{border-color:var(--ok)}
+.unit-head{display:flex;align-items:center;gap:11px;width:100%;padding:11px 13px;text-align:left}
+.unit-head:hover{background:var(--surface2)}
+.u-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;flex-shrink:0;font-size:11px;color:transparent}
+.unit.complete .u-check{background:var(--ok);border-color:var(--ok);color:#fff}
+.u-body{flex:1;min-width:0}
+.u-title{font-size:13px;font-weight:600;line-height:1.35}
+.u-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{font-size:10px;font-weight:700;padding:1.5px 7px;border-radius:99px;border:1px solid var(--border);color:var(--faint)}
+.tag.inti{background:var(--amber-soft);color:var(--amber);border-color:transparent}
+.tag.pilihan{background:var(--surface2);color:var(--muted);border-color:transparent}
+.u-meta{font-size:11px;color:var(--muted);white-space:nowrap}
+.u-chev{color:var(--faint);transition:transform .2s;flex-shrink:0}
+.unit.open .u-chev{transform:rotate(180deg)}
+.unit-detail{display:none;padding:2px 13px 13px;border-top:1px dashed var(--border)}
+.unit.open .unit-detail{display:block}
+.unit-detail .desc{font-size:12px;color:var(--muted);padding:9px 0 2px}
+.elem{margin-top:9px;padding:10px 12px;border-radius:9px;background:var(--surface2)}
+.elem label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.elem input{width:17px;height:17px;margin-top:1px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.elem .e-title{font-size:12.5px;font-weight:600;line-height:1.35}
+.elem ul{list-style:none;margin:6px 0 0 27px}
+.elem ul li{font-size:11.5px;color:var(--muted);padding:2px 0 2px 13px;position:relative}
+.elem ul li::before{content:"–";position:absolute;left:0;color:var(--faint)}
+
+.empty-cell{padding:22px 12px;font-size:13px;color:var(--muted);line-height:1.55}
+.empty-cell .hint{margin-top:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--faint)}
+.lv-jump{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.jump{text-align:left;font-size:12.5px;font-weight:600;padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface);transition:all .15s}
+.jump:hover{border-color:var(--accent);color:var(--accent-text)}
+.modal-overlay{position:fixed;inset:0;background:rgba(20,16,12,.45);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:50;padding:20px}
+.modal-overlay[hidden]{display:none}
+.modal{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.25);max-width:480px;width:100%;padding:28px;max-height:90vh;overflow-y:auto}
+.modal-x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--faint);font-size:13px;border:1px solid var(--border)}
+.modal-x:hover{color:var(--text);border-color:var(--text)}
+.modal-icon{font-size:34px;text-align:center}
+.modal h2{font-size:20px;letter-spacing:-.3px;text-align:center;margin-top:6px}
+.modal-sub{font-size:13px;color:var(--muted);text-align:center;margin:6px auto 18px;max-width:380px}
+.ob-row{display:flex;gap:13px;padding:9px 4px;align-items:flex-start}
+.ob-ic{font-size:18px;width:34px;height:34px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;flex-shrink:0}
+.ob-row b{display:block;font-size:13.5px;letter-spacing:-.1px}
+.ob-row span{display:block;font-size:12.5px;color:var(--muted);margin-top:1px;line-height:1.45}
+.modal-cta{display:block;width:100%;margin-top:18px;padding:12px;border-radius:11px;background:var(--text);color:var(--bg);font-weight:700;font-size:14px;transition:opacity .15s}
+.modal-cta:hover{opacity:.85}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;transition:transform .3s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ============ responsive ============ */
+@media(max-width:1020px){
+  .app{grid-template-columns:1fr;height:auto}
+  .sidebar,.center,.detail{overflow:visible}
+  .detail-body{overflow:visible}
+  body{overflow-y:auto}
+  .side-note{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">J</div>
+      <div><b>JenjangHR</b><small>Peta Pengembangan Karier HR di Indonesia Berbasis Kompetensi SKKNI</small></div>
+    </div>
+    <span class="src-badge">SKKNI 149/2020 · KKNI 297/2020 · BNSP</span>
+    <button class="icon-btn" id="btnHelp">? Panduan</button>
+    <button class="icon-btn" id="btnExport">⬇ Ekspor</button>
+    <button class="icon-btn" id="btnImport">⬆ Impor</button>
+    <input type="file" id="fileImport" accept=".json" hidden>
+    <button class="icon-btn danger" id="btnReset">Reset</button>
+  </div>
+
+  <aside class="panel sidebar" id="sidebar"></aside>
+
+  <main class="panel center">
+    <div class="center-head">
+      <h2>Peta Kompetensi MSDM</h2>
+      <span>Mulai dari lingkaran terdalam dan melebar ke luar hingga GM (VII), lalu lanjutkan ke kelompok fungsi kompetensi lainnya<br>✓ = kompetensi yang sudah lengkap</span>
+    </div>
+    <div class="wheel-wrap" id="wheelWrap"></div>
+    <div class="lv-strip" id="lvStrip"></div>
+  </main>
+
+  <section class="panel detail" id="detail"></section>
+
+</div>
+
+<div class="modal-overlay" id="onboard" hidden>
+  <div class="modal" role="dialog" aria-labelledby="onboardTitle">
+    <button class="modal-x" id="onboardX" aria-label="Tutup">✕</button>
+    <div class="modal-icon">🌱</div>
+    <h2 id="onboardTitle">Selamat datang di JenjangHR</h2>
+    <p class="modal-sub">Peta pengembangan karier HR di Indonesia, berbasis standar kompetensi nasional (SKKNI &amp; KKNI dari BNSP).</p>
+    <div class="ob-row">
+      <div class="ob-ic">✅</div>
+      <div><b>Centang yang sudah Anda kuasai</b>
+      <span>Pilih kelompok fungsi, lalu di panel kanan centang elemen kompetensi yang sudah Anda lakukan secara konsisten di pekerjaan.</span></div>
+    </div>
+    <div class="ob-row">
+      <div class="ob-ic">🧭</div>
+      <div><b>Mulai dari lingkaran terdalam</b>
+      <span>Roda kompetensi menggambarkan 5 jenjang KKNI — dari Staf (III) di tengah, melebar ke luar hingga GM (VII). Klik sel roda atau label di sekelilingnya untuk menjelajah.</span></div>
+    </div>
+    <div class="ob-row">
+      <div class="ob-ic">📊</div>
+      <div><b>Lihat posisi &amp; rekomendasi Anda</b>
+      <span>Estimasi jenjang, progres tiap level, dan peran HR modern yang paling cocok (HRBP, L&amp;D, Talent Acquisition, dll.) muncul otomatis di panel kiri.</span></div>
+    </div>
+    <div class="ob-row">
+      <div class="ob-ic">🔒</div>
+      <div><b>Data hanya di browser Anda</b>
+      <span>Progres tersimpan otomatis secara lokal — tidak ada yang dikirim ke server. Gunakan Ekspor/Impor untuk memindahkannya antar perangkat.</span></div>
+    </div>
+    <button class="modal-cta" id="onboardGo">Mulai asesmen →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"units": {"001": {"judul": "Merumuskan Strategi dan Kebijakan Manajemen Sumber Daya Manusia (MSDM)", "deskripsi": "Kompetensi ini mencakup pengetahuan, keterampilan dan sikap kerja yang dibutuhkan dalam merumuskan strategi dan kebijakan MSDM yang selaras dengan Strategi Organisasi.", "elemen": [{"title": "Menganalisis strategi MSDM yang berkaitan dengan strategi dan kebijakan Organisasi", "kuk": ["Visi, misi, nilai-nilai, dan strategi organisasi yang terkait dengan MSDM diidentifikasi.", "Kondisi eksternal dan internal yang terkait dengan MSDM diidentifikasi.", "Data-data dan informasi strategis yang sudah teridentifikasi dianalisis menjadi isu-isu utama dalam pengelolaan SDM."]}, {"title": "Merumuskan strategi dan kebijakan MSDM sesuai kebutuhan organisasi", "kuk": ["Sasaran strategis MSDM ditetapkan berdasarkan hasil analisis data dan informasi, serta isu-isu utama pengelolaan SDM.", "Strategi dan kebijakan MSDM dirumuskan secara terintegrasi hingga mendapatkan pengesahan untuk mendukung pelaksanaan strategi organisasi."]}]}, "002": {"judul": "Mengevaluasi Efektivitas Strategi dan Kebijakan MSDM", "deskripsi": "Kompetensi ini mencakup pengetahuan, keterampilan dan sikap kerja yang dibutuhkan dalam mengevaluasi strategi dan kebijakan MSDM untuk memastikan efektivitas penerapannya.", "elemen": [{"title": "Menetapkan metode evaluasi strategi dan kebijakan MSDM", "kuk": ["Metode evaluasi keberhasilan penerapan strategi dan kebijakan MSDM diidentifikasi.", "Metode evaluasi keberhasilan penerapan strategi dan kebijakan MSDM ditetapkan."]}, {"title": "Mengevaluasi penerapan strategi dan kebijakan MSDM", "kuk": ["Penerapan strategi dan kebijakan MSDM dianalisis menggunakan metode evaluasi yang telah ditetapkan.", "Hasil evaluasi penerapan strategi dan kebijakan MSDM dirumuskan untuk menentukan rencana tindak lanjut.", "Rekomendasi perbaikan berkelanjutan disusun sebagai langkah peningkatan efektivitas strategi dan kebijakan MSDM."]}]}, "003": {"judul": "Menetapkan Rencana Kegiatan dan Anggaran MSDM", "deskripsi": "Kompetensi ini mencakup pengetahuan, keterampilan dan sikap kerja yang dibutuhkan dalam mengidentifikasi kegiatan-kegiatan dan biaya yang efisien dan efektif pada setiap fungsi SDM yang direncanakan untuk melaksanakan strategi dan kebijakan MSDM yang telah ditetapkan.", "elemen": [{"title": "Menganalisis kegiatan- kegiatan dan anggaran biaya MSDM", "kuk": ["Kegiatan-kegiatan untuk melaksanakan strategi dan kebijakan Manajemen Sumber Daya Manusia (MSDM) serta anggarannya diidentifikasi.", "Hasil identifikasi kegiatan dan anggaran MSDM dianalisis untuk mendapatkan rencana kegiatan dan anggaran MSDM."]}, {"title": "Menetapkan rencana kegiatan dan anggaran MSDM", "kuk": ["Rencana kegiatan dan anggaran MSDM yang paling sesuai diusulkan kepada pemangku kepentingan.", "Rencana kegiatan dan anggaran MSDM ditetapkan untuk dipergunakan sebagai pedoman untuk pelaksanaan rencana kegiatan dan anggaran MSDM."]}]}, "004": {"judul": "Merancang Desain Organisasi", "deskripsi": "Kompetensi ini mencakup pengetahuan, keterampilan dan sikap kerja yang dibutuhkan dalam mengidentifikasi elemen-elemen untuk menentukan desain organisasi yang obyektif dan efektif untuk mencapai sasaran organisasi.", "elemen": [{"title": "Menganalisis faktor- faktor untuk menentukan desain organisasi", "kuk": ["Faktor-faktor yang mempengaruhi efektivitas organisasi diidentifikasi sesuai dengan strategi organisasi.", "Hasil identifikasi dianalisis untuk mendapatkan alternatif desain organisasi."]}, {"title": "Merekomendasikan desain organisasi untuk mendapatkan pengesahan", "kuk": ["Desain organisasi yang paling sesuai kebutuhan organisasi direkomendasikan berdasarkan kelemahan, kekuatan, tantangan dan peluang masing-masing alternatif.", "Desain organisasi yang dipilih ditindaklanjuti untuk mendapatkan pengesahan sesuai dengan prosedur yang berlaku."]}]}, "005": {"judul": "Merumuskan Proses Bisnis serta Tugas dan Fungsi dalam Organisasi", "deskripsi": "Kompetensi ini mencakup pengetahuan, keterampilan dan sikap kerja yang dibutuhkan dalam merumuskan proses bisnis, serta membagi dan menetapkan tugas pokok dan fungsi utama setiap satuan unit di dalam satu kesatuan organisasi sesuai proses bisnis.", "elemen": [{"title": "Mengidentifikasi tugas dan fungsi sesuai proses bisnis organisasi", "kuk": ["Proses bisnis yang menghasilkan nilai tambah di organisasi diidentifikasi.", "Proses bisnis dikelompokkan untuk mengidentifikasi tugas dan fungsi."]}, {"title": "Menyusun tugas dan fungsi pada organisasi", "kuk": ["Tugas dan fungsi disusun sesuai dengan pengelompokan proses bisnis untuk mendapatkan pengesahan.", "Tugas dan fungsi yang telah disahkan ditindaklanjuti untuk penyusunan struktur organisasi."]}]}, "006": {"judul": "Merumuskan Perubahan Strategis Organisasi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengantisipasi dan merumuskan perubahan strategis di organisasi sebagai akibat terjadinya perubahan faktor-faktor internal dan eksternal, sehingga organisasi tetap mampu meningkatkan kinerjanya.", "elemen": [{"title": "Merumuskan alternatif perubahan strategis organisasi", "kuk": ["Permasalahan organisasi diidentifikasi berdasarkan kelompok kategori permasalahannya", "Aspek perubahan strategis dianalisis berdasarkan kategori permasalahan dan target sasaran organisasi yang akan dicapai"]}, {"title": "Menetapkan perubahan strategis organisasi.", "kuk": ["Transformasi organisasi ditetapkan dengan mempertimbangkan mitigasi risiko dari implementasi strategi", "Hasil evaluasi transformasi organisasi dianalisis untuk perbaikan berkesinambungan."]}]}, "007": {"judul": "Merumuskan Budaya Organisasi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja dalam menginventarisi sikap dan perilaku yang dibutuhkan oleh organisasi, merumuskannya sebagai budaya yang sesuai dengan visi, misi organisasi, serta memastikan implementasinya.", "elemen": [{"title": "Mengidentifikasi faktor- faktor yang berpengaruh pada budaya organisasi.", "kuk": ["Standar sikap dan perilaku diidentifikasi berdasarkan visi, misi, dan nilai-nilai yang berlaku di organisasi", "Standar sikap dan perilaku yang teridentifikasi dianalisis sesuai dengan kebutuhan organisasi."]}, {"title": "Menetapkan pengembangan budaya organisasi", "kuk": ["Budaya organisasi dirumuskan sebagai pedoman untuk membangun standar sikap dan perilaku organisasi", "Penerapan budaya organisasi dievaluasi efektivitasnya untuk perbaikan yang berkesinambungan."]}]}, "008": {"judul": "Membuat Bagan Struktur Organisasi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam persiapan, perencanaan dan penyusunan bagan struktur organisasi yang sesuai pilihan model organisasi dan kebutuhan organisasi.", "elemen": [{"title": "Membuat bagan Struktur Organisasi", "kuk": ["Alternatif Bagan Stuktur Organisasi dianalisis berdasarkan kriteria-kriteria yang telah ditentukan pada model organisasi.", "Bagan Struktur Organisasi yang baru dibuat sesuai dengan alur proses bisnis yang telah diidentifikasikan dan kriteria- kriteria yang telah ditetapkan.", "Naskah bagan Struktur Organisasi ditetapkan sesuai Standar Operasional Prosedur (SOP) yang berlaku."]}, {"title": "Menerapkan bagan Struktur Organisasi", "kuk": ["Bagan Struktur Organisasi disampaikan kepada pihak yang berkepentingan berdasarkan rencana aksi yang telah ditetapkan.", "Bagan Struktur Organisasi di detailkan pada Organisasi di bawahanya dan digunakan jajaran organisasi sebagai referensi kegiatan operasional organisasi."]}]}, "009": {"judul": "Mengevaluasi Efektivitas Struktur Organisasi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengevaluasi efektivitas struktur organisasi yang dibuat untuk mendukung pencapaian tujuan organisasi.", "elemen": [{"title": "Membuat parameter pengukuran efektivitas Struktur Organisasi", "kuk": ["Parameter pengukuran efektivitas Struktur Organisasi diidentifikasi berdasarkan hasil analisis terhadap berbagai sumber informasi dan rujukan.", "Parameter efektivitas Struktur Organisasi dituangkan dan ditetapkan dalam dokumen tertulis."]}, {"title": "Mengevaluasi Efektivitas penerapan Struktur Organisasi", "kuk": ["Evaluasi efektivitas Struktur Organisasi dilaksanakan berdasarkan parameter dan rencana aksi yang telah ditentukan.", "Hasil evaluasi efektivitas organisasi ditindaklanjuti sesuai dengan tingkat prioritas dan urgensinya untuk perbaikan berkesinambungan."]}]}, "010": {"judul": "Menyusun Uraian Jabatan", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menyiapkan, merancang, dan menyusun uraian jabatan sesuai dengan struktur organisasi yang diterapkan.", "elemen": [{"title": "Melakukan Analisis Jabatan", "kuk": ["Metode dan perangkat analisis jabatan ditetapkan dalam bentuk dokumen tertulis.", "Informasi pekerjaan dari setiap jabatan diidentifikasi dari berbagai nara sumber di dalam organisasi.", "Data dan informasi jabatan dianalisis berdasarkan metode dan perangkat analisis jabatan yang ditetapkan."]}, {"title": "Menetapkan Uraian Jabatan.", "kuk": ["Komponen uraian jabatan ditentukan sesuai format job description yang telah ditetapkan.", "Uraian jabatan setiap posisi jabatan dibuat berdasarkan data dan informasi jabatan yang telah dikumpulkan.", "Uraian jabatan ditetapkan berdasarkan Standar Operasional Prosedur (SOP)yang berlaku di organisasi."]}]}, "011": {"judul": "Melaksanakan Analisis Beban Kerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengidentifikasi aktivitas yang dilakukan dalam satu jabatan, urutan aktivitas, serta durasi setiap aktivitas untuk menghasilkan suatu output sehingga bisa ditentukan beban kerjanya.", "elemen": [{"title": "Melaksanakan analisis beban kerja", "kuk": ["Metode dan perangkat analisis beban kerja ditetapkan di dalam dokumen tertulis.", "Beban kerja jabatan diukur secara cermat berdasarkan prosedur dan instruksi kerja."]}, {"title": "Menetapkan beban kerja jabatan", "kuk": ["Hasil pengukuran beban kerja dianalisis secara sistematis.", "Hasil analisis beban kerja ditetapkan berdasarkan Standar Operasional Prosedur (SOP) yang berlaku di organisasi."]}]}, "012": {"judul": "Menyusun Kebutuhan SDM", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menetapkan kebutuhan SDM sesuai dengan rencana jangka pendek dan jangka panjang organisasi.", "elemen": [{"title": "Menganalisis kebutuhan SDM", "kuk": ["Kebutuhan SDM diidentifikasi berdasarkan rencana organisasi jangka pendek dan jangka panjang.", "Hasil identifikasi kebutuhan SDM dianalisis untuk menentukan perkiraan pemenuhan SDM."]}, {"title": "Menetapkan kebutuhan SDM Jangka Panjang", "kuk": ["Rekomendasi perkiraan kebutuhan SDM dibuat berdasarkan hasil identifikasi kebutuhan SDM.", "Perkiraan kebutuhan SDM ditetapkan berdasarkan Standar Operasional Prosedur (SOP) yang berlaku di Organisasi."]}]}, "013": {"judul": "Menyusun Standar Operasional Prosedur (SOP) MSDM", "deskripsi": "Unit ini berhubungan dengan pengetahuan, keterampilan dan sikap kerja dalam menyusun SOP untuk penerapan MSDM yang sesuai dengan kebutuhan organisasi.", "elemen": [{"title": "Menganalisis faktor- faktor penyusunan SOP", "kuk": ["Tujuan dan strategi fungsional, kebijakan MSDM, proses bisnis dan pihak terkait diidentifikasi untuk penyusunan SOP.", "Hasil identifikasi dianalisis untuk penyusunan Standar Operasional Prosedur MSDM."]}, {"title": "Menyusun SOP", "kuk": ["Format SOP MSDM ditentukan sesuai kebutuhan dan Kebijakan organisasi.", "SOP MSDM disusun sesuai format dan pengelolaan proses bisnis yang berlaku di organisasi.", "SOP MSDM diterapkan setelah mendapat validasi dan pengesahan dari pimpinan organisasi yang berwenang dengan sosialisasi yang efektif."]}]}, "014": {"judul": "Mengevaluasi Efektivitas Standar Operasional Prosedur (SOP) MSDM", "deskripsi": "Kompetensi ini mencakup pengetahuan, keterampilan dan sikap kerja yang dibutuhkan dalam mengevaluasi efektivitas penerapan Standar Operasional Prosedur (SOP) fungsi MSDM.", "elemen": [{"title": "Menetapkan indikator efektivitas penerapan SOP MSDM", "kuk": ["Indikator efektivitas penerapan SOP MSDM diidentifikasi berdasarkan parameter yang telah ditetapkan.", "Indikator efektivitas penerapan SOP MSDM ditetapkan."]}, {"title": "Mengevaluasi efektivitas penerapan SOP MSDM", "kuk": ["Penerapan SOP MSDM dianalisis sesuai indikator keberhasilan yang telah ditetapkan.", "Hasil penerapan SOP MSDM dievaluasi untuk menentukan upaya perbaikan berkelanjutan yang direkomendasikan."]}]}, "015": {"judul": "Mengelola Proses Perubahan (Change Management)", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengelola proses perubahan di organisasi guna tercapainya Visi dan Misi organisasi.", "elemen": [{"title": "Implementasi program pengelolaan proses perubahan di organisasi", "kuk": ["Rencana aksi program pengelolaan perubahan disosialisasikan kepada pemangku kepentingan terkait.", "Penerapan program pengelolaan perubahan dimonitor berdasarkan rencana aksi yang telah ditetapkan."]}, {"title": "Evaluasi program pengelolaan perubahan di organisasi", "kuk": ["Penerapan program pengelolaan perubahan dievaluasi berdasarkan \"standar operasional prosedur\" (SOP) yang berlaku", "Hasil evaluasi program pengelolaan dianalisis untuk perbaikan berkesinambungan."]}]}, "016": {"judul": "Mengelola Proses Pengembangan Budaya Organisasi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yangdibutuhkan dalam mengelola proses pengembangan budaya organisasi sesuai dengan budaya organisasi yang telah ditetapkan.", "elemen": [{"title": "Mengembangkan budaya organisasi", "kuk": ["Pedoman budaya organisasi yang telah ditetapkan disosialisasikan ke seluruh pihak terkait.", "Budaya organisasi dikembangkan berdasarkan rencana aksi yang telah ditetapkan."]}, {"title": "Mengevaluasi efektivitas pengembangan budaya organisasi", "kuk": ["Parameter pengukuran efektivitas pengembangan budaya Organisasi diidentifikasi berdasarkan hasil analisis terhadap berbagai sumber informasi dan rujukan.", "Evaluasi efektivitas pengembangan budaya organisasi dilaksanakan berdasarkan parameter dan rencana aksi yang telah ditentukan.", "Hasil evaluasi efektivitas pengembangan budaya organisasi ditindaklanjuti sesuai dengan tingkat prioritas dan urgensinya untuk perbaikan berkesinambungan."]}]}, "017": {"judul": "Melakukan Proses Rekrutmen", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam melakukan proses rekrutmen SDM untuk posisi yang akan diisi.", "elemen": [{"title": "Menyiapkan program rekrutmen", "kuk": ["Semua kebutuhan pelaksanaan rekrutmen disiapkan sesuai SOP (Standar Operasional Prosedur) organisasi.", "Program rekrutmen ditawarkan ke sumber pemenuhan kebutuhan SDM sesuai standar operasional prosedur organisasi."]}, {"title": "Melaksanakan program rekrutmen", "kuk": ["Data aplikasi beserta data pendukung lainnya dari kandidat dikompilasi untuk dikaji sesuai SOP organisasi.", "Hasil kajian terhadap aplikasi kandidat digunakan untuk proses seleksi sesuai SOP organisasi."]}]}, "018": {"judul": "Melakukan Proses Seleksi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam melaksanakan tahapan seleksi untuk memilih SDM yang tepat untuk bergabung di organisasi.", "elemen": [{"title": "Menyiapkan proses seleksi", "kuk": ["Metode dan alat seleksi diidentifikasi sesuai karakteristik jabatan yang akan diisi.", "Metode dan alat seleksi ditentukan untuk digunakan pada proses seleksi."]}, {"title": "Melaksanakan proses seleksi", "kuk": ["Proses seleksi dilakukan berdasarkan hasil proses rekrutmen dengan menggunakan metode dan alat seleksi yang telah ditentukan.", "Hasil seleksi disampaikan sebagai masukan bagi organisasi untuk di tindaklanjuti."]}]}, "019": {"judul": "Menyusun Rekomendasi Hasil Seleksi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menyusun rekomendasi kandidat hasil seleksi yang akan dipekerjakan di organisasi.", "elemen": [{"title": "Melakukan evaluasi hasil proses seleksi", "kuk": ["Keseluruhan data hasil seleksi dikaji berdasarkan rencana kebutuhan organisasi, dan persyaratan jabatan yang ditetapkan.", "Setiap hasil seleksi dianalisis dengan membandingkan hasil satu dengan lainnya untuk mendapatkan kandidat yang paling sesuai dengan persyaratan jabatan yang ditetapkan."]}, {"title": "Menyampaikan rekomendasi hasil proses seleksi", "kuk": ["Rekomendasi dibuat berdasarkan kesesuaian antara hasil keseluruhan data seleksi dengan standar kompetensi jabatan, persyaratan jabatan, dan kondisi-kondisi lain yang dipertimbangkan.", "Hasil rekomendasi disampaikan kepada para pihak yang berkepentingan untuk mendapatkan persetujuan dan proses lebih lanjut."]}]}, "020": {"judul": "Melakukan Penawaran Kerja Kepada Calon Pekerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam melakukan penawaran kerja kepada calon pekerja yang telah lolos dan mendapatkan persetujuan lini pada proses seleksi.", "elemen": [{"title": "Menyiapkan dokumen penawaran kerja", "kuk": ["Data dan informasi calon pekerja yang lolos seleksi dan disetujui lini untuk mengisi jabatan dipelajari untuk menyiapkan dokumen penawaran kerja sesuai SOP (Standar Operasional Prosedur) organisasi.", "Dokumen penawaran kerja disiapkan sesuai SOP."]}, {"title": "Menyelesaikan penawaran kerja", "kuk": ["Penawaran kerja disampaikan kepada calon pekerja untuk mendapatkan kesepakatan.", "Dokumen Perjanjian Kerja yang disepakati dengan calon pekerja ditandatangani sesuai SOP organisasi."]}]}, "021": {"judul": "Mengelola Program Orientasi Kerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengelola program orientasi kerja untuk pekerja yang baru bergabung agar cepat beradaptasi di organisasi.", "elemen": [{"title": "Menyusun program orientasi", "kuk": ["Kebutuhan program orientasi diidentifikasi sesuai kebutuhan organisasi.", "Program orientasi disusun sesuai SOP (Standar Operasional Prosedur) organisasi."]}, {"title": "Melaksanakan program orientasi kerja", "kuk": ["Rincian program orientasi kerja disiapkan untuk dilaksanakan sesuai program dan jadual operasional organisasi.", "Program orientasi kerja dilaksanakan sesuai rincian yang telah disiapkan."]}]}, "022": {"judul": "Menyusun Grading Jabatan", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menyusun grading jabatan di organisasi berdasarkan hasil evaluasi jabatan.", "elemen": [{"title": "Melakukan Evaluasi Jabatan", "kuk": ["Jabatan dievaluasi sesuai dengan deskripsi jabatannya menggunakan metode yang sesuai kebutuhan organisasi.", "Hasil evaluasi jabatan diverifikasi sesuai standar operasional prosedur."]}, {"title": "Membuat Sistem Grading", "kuk": ["Hasil evaluasi jabatan dikaji untuk menentukan sistem grading sesuai dengan kebutuhan organisasi.", "Sistem grading ditentukan sesuai dengan strategi dan kebijakan organisasi."]}]}, "023": {"judul": "Menyusun Sistem Remunerasi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menyusun sistem remunerasi sesuai kebutuhan organisasi, antara lain komponen upah dan non upah, struktur dan skala upah.", "elemen": [{"title": "Menentukan komponen upah dan non upah", "kuk": ["Komponen upah dan non upah diidentifikasi sesuai dengan kebutuhan organisasi.", "Hasil identifikasi komponen upah dan non upah ditetapkan dengan mempertimbangkan strategi organisasi dan ketentuan perundangan yang berlaku."]}, {"title": "Menyusun struktur dan skala upah", "kuk": ["Informasi penting dari internal maupun eksternal terkait struktur dan skala upah dianalisis sesuai dengan sistem remunerasi organisasi.", "Struktur dan skala upah disusun berdasarkan grading yang telah ditetapkan."]}]}, "024": {"judul": "Menentukan Upah Pekerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menentukan upah pekerja untuk menjaga ekuitas pengupahan dan retensi pekerja.", "elemen": [{"title": "Menyusun rekomendasi penyesuaian upah pekerja", "kuk": ["Kompilasi data terkait upah pekerja dianalisis sesuai prinsip ekuitas internal dan eksternal.", "Penyesuaian upah pekerja sesuai hasil analisis direkomendasikan kepada pengambil keputusan untuk mendapatkan persetujuan."]}, {"title": "Menerapkan penyesuaian upah pekerja", "kuk": ["Penyesuaian upah pekerja yang disetujui diterapkan sesuai dengan standar operasional prosedur organisasi.", "Penerapan penyesuaian upah pekerja didokumentasikan sesuai standar operasional prosedur organisasi."]}]}, "025": {"judul": "Merumuskan Program Insentif dan/atau Bonus", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menyusun program insentif dan/atau bonus sesuai kebutuhan organisasi.", "elemen": [{"title": "Menyusun program insentif dan/atau bonus", "kuk": ["Program insentif dan/atau bonus disusun sesuai kebutuhan peningkatan produktivitas pada proses bisnis organisasi.", "Program insentif dan/atau bonus direkomendasikan kepada pengambil keputusan untuk mendapatkan persetujuan sesuai standar operasional prosedur organisasi."]}, {"title": "Menerapkan program insentif dan/atau bonus", "kuk": ["Program insentif dan/atau bonus yang telah disetujui diterapkan sesuai dengan standar operasional prosedur.", "Penerapan program insentif dan/atau bonus dievaluasi untuk memastikan tujuan penerapannya tercapai."]}]}, "026": {"judul": "Mengelola Proses Perumusan Indikator Kinerja Individu", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengelola penurunan (cascading) sasaran (objectives) organisasi menjadi rencana kinerja individu", "elemen": [{"title": "Menurunkan sasaran kinerja organisasi menjadi sasaran kinerja individu", "kuk": ["Sasaran dan indikator kinerja organisasi diidentifikasi.", "Sasaran dan indikator kinerja organisasi diturunkan (di-cascade) kepada unit-unit kerja sesuai dengan tanggung jawab masing-masing.", "Sasaran dan indikator kinerja di setiap unit kerja diturunkan (di- cascade) kepada setiap individu di unit kerja sesuai dengan tanggung jawabnya."]}, {"title": "Melakukan kesepakatan rencana kinerja individu", "kuk": ["Sasaran dan indikator kinerja individu dikaji kembali kesesuaian dan keterkaitannya dengan sasaran dan indikator kinerja unit kerja.", "Sasaran dan indikator kinerja individu disampaikan kepada atasan langsung untuk didiskusikan dan disepakati"]}]}, "027": {"judul": "Mengelola Proses Monitoring Pencapaian Kinerja Individu", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam melakukan proses monitoring kinerja individu untuk memastikan tercapainya target kinerja yang telah ditetapkan, dan sejalan dengan sasaran organisasi", "elemen": [{"title": "Menyusun panduan monitoring kinerja individu", "kuk": ["Panduan monitoring kinerja individu disusun sesuai sistem manajemen kinerja yang digunakan organisasi.", "Panduan monitoring kinerja disosialisasikan ke seluruh unit kerja untuk diterapkan."]}, {"title": "Mengelola proses monitoring kinerja individu", "kuk": ["Kinerja individu yang diperoleh dari berbagai unit kerja dikompilasi.", "Hasil kompilasi kinerja individu diperiksa untuk memastikan unit kerja telah melakukan monitoring sesuai panduan.", "Hasil pemeriksaan disampaikan kepada unit kerja sebagai referensi langkah manajemen kinerja berikutnya."]}]}, "028": {"judul": "Mengelola Proses Pemberian Umpan Balik Kinerja Individu", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengelola proses pemberian umpan balik kinerja individu untuk terwujudnya efektivitas manajemen kinerja. BATASAN VARIABEL 1. Konteks variabel 1.1 Unit kompetensi ini berlaku untuk memfasilitasi pemberian umpan balik sebagai bagian dari tindak lanjut hasil penilaian kinerja individu. 1.2 Unit kompetensi ini berkaitan dengan pemberian coaching dan konseling sebagai metode untuk menyampaikan umpan balik kinerja individu untuk memastikan tercapainya sasaran kinerja individu dan organisasi. 1.3 Unit kompetensi ini juga diberlakukan untuk terwujudnya manajemen kinerja yang efektif. 2. Peralatan dan perlengkapan 2.1 Peralatan", "elemen": [{"title": "Mengelola pelaksanaan pemberian umpan balik", "kuk": ["Panduan coaching dan konseling disosialisasikan.", "Jadwal pelaksanaan coaching dan konseling diumumkan kepada seluruh pekerja.", "Fasilitas coaching dan konseling disiapkan sesuai kebutuhan serta standar dan prosedur."]}, {"title": "Monitoring pelaksanaan coaching dan konseling individu", "kuk": ["Pelaksanaan coaching dan konseling dimonitor sesuai dengan panduan dan jadwal.", "Hasil coaching dan konseling dikompilasi sebagai bahan laporan."]}]}, "029": {"judul": "Mengelola Proses Penilaian Kinerja Individu", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengelola pelaksanaan penilaian kinerja individu untuk memastikan terlaksananya penilaian yang objektif dan valid.", "elemen": [{"title": "Menyiapkan pelaksanaan penilaian kinerja individu", "kuk": ["Panduan dan perangkat penilaian kinerja disampaikan ke semua penilai.", "Pelaksanaan penilaian kinerja dipantau sesuai panduan."]}, {"title": "Melakukan kompilasi hasil penilaian kinerja individu", "kuk": ["Hasil penilaian kinerja dikumpulkan dan dikompilasi sesuai standar dan prosedur.", "Hasil kompilasi dianalisis sesuai kebutuhan organisasi."]}]}, "030": {"judul": "Menindaklanjuti Hasil Penilaian Kinerja Individu", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengkompilasi usulan tindak lanjut hasil penilaian kinerja individu untuk terwujudnya efektivitas manajemen kinerja.", "elemen": [{"title": "Mengidentifikasi jenis- jenis tindak lanjut hasil penilaian kinerja individu", "kuk": ["Jenis tindak lanjut hasil penilaian kinerja diidentifikasi", "Hasil identifikasi jenis tindak lanjut dianalisis sesuai panduan"]}, {"title": "Mengkompilasi usulan rencana tindak lanjut hasil penilaian kinerja", "kuk": ["Tindak lanjut hasil penilaian kinerja diklasifikasi sesuai standar dan kebijakan organisasi", "Hasil klasifikasi tindak lanjut direkomendasikan kepada pengambil keputusan untuk mendapat persetujuan"]}]}, "031": {"judul": "Menyusun Kebutuhan Pembelajaran dan Pengembangan", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang berhubungan dengan proses menyusun kebutuhan pembelajaran dan pengembangan untuk peningkatan kompetensi pekerja.", "elemen": [{"title": "Menganalisis kebutuhan pembelajaran dan pengembangan", "kuk": ["Data dan informasi terkait kebutuhan pembelajaran dan pengembangan pekerja diidentifikasi sesuai dengan metode yang digunakan.", "Hasil identifikasi dianalisis untuk menentukan kebutuhan pembelajaran dan pengembangan pekerja."]}, {"title": "Menyusun kebutuhan pembelajaran dan pengembangan", "kuk": ["Kebutuhan pembelajaran dan pengembangan dikompilasi berdasarkan pengelompokan yang sesuai dengan kebutuhan organisasi.", "Prioritas pembelajaran dan pengembangan ditentukan sesuai dengan tingkat kepentingan dan ketersediaan sumberdaya di organisasi."]}]}, "032": {"judul": "Merancang Program Pembelajaran dan Pengembangan", "deskripsi": "Unit ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam proses merancang program pembelajaran dan pengembangan sebagai tindak lanjut hasil analisis kebutuhan pembelajaran dan pengembangan.", "elemen": [{"title": "Menentukan jenis pembelajaran dan pengembangan sesuai kebutuhan organisasi", "kuk": ["Jenis pembelajaran dan pengembangan diidentifikasi berdasarkan hasil analisis kebutuhan organisasi.", "Jenis pembelajaran dan pengembangan ditentukan sesuai dengan efektifitasnya dalam menutup kesenjangan kompetensi."]}, {"title": "Merancang program pembelajaran dan pengembangan", "kuk": ["Program pembelajaran dan pengembangan disusun sesuai dengan tujuannya.", "Program pembelajaran dan pengembangan ditetapkan sesuai dengan ketersediaan sumberdaya organisasi."]}]}, "033": {"judul": "Melaksanakan Kegiatan Pembelajaran dan Pengembangan", "deskripsi": "Unit ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam proses melaksanakan kegiatan pembelajaran dan pengembangan sesuai kebutuhan organisasi.", "elemen": [{"title": "Menyiapkan sarana dan prasarana pembelajaran dan pengembangan", "kuk": ["Sarana dan prasarana pembelajaran dan pengembangan diidentifikasi sesuai kebutuhan pembelajaran dan pengembangan.", "Sarana dan prasarana pembelajaran dan pengembangan disiapkan sesuai Standar Operasional Prosedur (SOP)."]}, {"title": "Melaksanakan kegiatan pembelajaran dan pengembangan", "kuk": ["Rincian pelaksanaan kegiatan pembelajaran dan pengembangan dikomunikasikan kepada pihak terkait sesuai dengan SOP.", "Hasil pelaksanaan pembelajaran dan pengembangan didokumentasikan sesuai SOP yang berlaku di organisasi."]}]}, "034": {"judul": "Mengevaluasi Pelaksanaan Program Pembelajaran dan Pengembangan", "deskripsi": "Unit ini berhubungan dengan pengetahuan, keterampilan dan sikap kerja yang dibutuhkan dalam mengevaluasi pelaksanaan program pembelajaran dan pengembangan untuk mengetahui efektivitasnya dan dampaknya bagi organisasi.", "elemen": [{"title": "Menentukan parameter evaluasi pelaksanaan pembelajaran dan pengembangan", "kuk": ["Parameter evaluasi pelaksanaan pembelajaran dan pengembangan pekerja diidentifikasi sesuai dengan tujuannya.", "Parameter evaluasi pelaksanaan pembelajaran dan pengembangan ditentukan sesuai dengan tujuannya."]}, {"title": "Mengevaluasi pelaksanaan kegiatan pembelajaran dan pengembangan", "kuk": ["Pelaksanaan kegiatan pembelajaran dan pengembangan pekerja dievaluasi dengan menggunakan parameter dan metode evaluasi yang telah ditentukan.", "Hasil evaluasi dianalisis untuk merumuskan rencana perbaikan berkelanjutan."]}]}, "035": {"judul": "Merancang Model dan Kamus Kompetensi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam merancang model dan kamus kompetensi.", "elemen": [{"title": "Menetapkan model kompetensi organisasi", "kuk": ["Data dan informasi yang terkait dengan visi, misi, nilai-nilai, strategi, struktur organisasi, proses bisnis, dan informasi jabatan dianalisis sesuai kebutuhan penyusunan model kompetensi.", "Model kompetensi disusun sesuai dengan kebutuhan organisasi untuk ditetapkan."]}, {"title": "Menyusun kamus kompetensi organisasi", "kuk": ["Kamus kompetensi disusun berdasakan metode dan dasar pendekatan yang dipilih.", "Jenis kompetensi disusun berdasarkan kelompok/kluster/family serta tingkat jabatan dalam organisasi.", "Model dan kamus kompetensi jabatan disahkan sebagai acuan dalam menjalankan fungsi MSDM."]}]}, "036": {"judul": "Mengelola Kegiatan Assesmen", "deskripsi": "Unit ini berhubungan dengan pengetahuan, keterampilan dan sikap kerja yang dibutuhkan dalam proses pengelolaan kegiatan assesmen dalam rangka melengkapi data rekam jejak pekerja.", "elemen": [{"title": "Menyiapkan sarana dan prasarana asesmen", "kuk": ["Kebutuhan sarana dan prasarana assesmen disiapkan.", "Daftar peserta dan pihak yang terlibat dalam asesmen ditetapkan berdasarkan Standar Operasional Prosedur (SOP) untuk memastikan kehadirannya."]}, {"title": "Mengelola proses asesmen", "kuk": ["Pelaksanaan proses asesmen dimonitor perkembangannya.", "Hasil pelaksanaan asesmen didokumentasikan sesuai SOP."]}]}, "037": {"judul": "Menyusun Kelompok Pekerja Bertalenta (Talent Pool)", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menyusun daftar usulan kandidat pekerja bertalenta untuk dikembangkan secara khusus sebagai kandidat pemimpin organisasi di masa mendatang.", "elemen": [{"title": "Menetapkan profil posisi jabatan kunci", "kuk": ["Posisi jabatan kunci ditetapkan berdasarkan kriteria yang telah disepakati.", "Standar (profil) kompetensi jabatan posisi jabatan kunci ditetapkan berdasarkan kebutuhan organisasi."]}, {"title": "Mengusulkan kandidat pekerja bertalenta", "kuk": ["Data kompetensi, potensi, dan informasi lain tentang kandidat pekerja bertalenta dikumpulkan berdasarkan kriteria yang telah disepakati.", "Profil kandidat pekerja bertalenta dianalisis kesesuaiannya berdasarkan standar (profil) kompetensi jabatan yang telah ditetapkan.", "Daftar nominasi kandidat pekerja bertalenta disampaikan kepada pimpinan atau pekerja yang diberikan kewenangan untuk ditetapkan."]}]}, "038": {"judul": "Mengelola Program Pengembangan Kelompok Pekerja Bertalenta (Talent Pool)", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam melaksanakan pengembangan pekerja bertalenta melalui pola pengembangan kompetensi secara khusus.", "elemen": [{"title": "Menetapkan rencana pengembangan", "kuk": ["Rencana pengembangan individu pekerja bertalenta disusun berdasarkan analisis kesenjangan terhadap pilihan karir yang telah ditetapkan.", "Rencana karir dan pengembangan pekerja bertalenta dikomunikasikan kepada pihak yang berkepentingan.", "Mentor pendamping ditetapkan berdasarkan kriteria yang disepakati untuk membantu proses pengembangan pekerja bertalenta."]}, {"title": "Memfasilitasi pengembangan pekerja bertalenta", "kuk": ["Proses pengembangan difasilitasi untuk meningkatkan kinerja pekerja bertalenta agar dapat mencapai sasaran pengembangan yang telah direncanakan.", "Evaluasi kemajuan pengembangan pekerja bertalenta disiapkan berdasarkan metoda yang disepakati untuk penetapan langkah tindak lanjut."]}]}, "039": {"judul": "Merancang Jalur Karir Pekerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam merancang jalur karir pekerja berdasarkan model dan kamus kompetensi yang telah ditetapkan organisasi.", "elemen": [{"title": "Menetapkan kluster jabatan", "kuk": ["Data dan informasi tentang praktek penerapan karir, informasi tentang pekerjaan/jabatan dan proses bisnis yang berlaku di organisasi dianalisis berdasarkan metode yang disepakati.", "Pengelompokan jabatan berdasarkan kelompok/klaster/family jabatan dan/ atau tingkatan posisi jabatan ditetapkan berdasarkan kesepakatan."]}, {"title": "Merancang peta jalur karir berdasarkan kluster jabatan dan tuntutan kompetensi", "kuk": ["Peta jalur karir berdasarkan kelompok/klaster/family jabatan dan penjenjangan organisasi yang berlaku dirumuskan.", "Peta jalur karir ditetapkan melalui pembahasan lintas fungsi dengan mengacu pada kaidah praktek industri yang berlaku dan kesepakatan bersama."]}]}, "040": {"judul": "Mengelola Program Suksesi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam melaksanakan tatakelola penetapan kandidat suksesor (successor) yang akan mengisi suatu posisi jabatan tertentu.", "elemen": [{"title": "Menyiapkan data dan informasi untuk penetapan suksesi", "kuk": ["Data dan informasi terkait dengan kandidat suksesor dianalisis berdasarkan Standar Operasional Prosedur (SOP).", "Hasil analisis dan kesenjangan kompetensi dan unjuk kinerja yang teridentifikasi disiapkan sebagai bahan pembahasan dengan manajemen."]}, {"title": "Menyusun ketetapan kandidat suksesor", "kuk": ["Hasil pembahasan dan keputusan manajemen diadministrasikan sesuai dengan SOP yang berlaku.", "Hasil keputusan manajemen disampaikan kepada atasan langsung dan/atau pekerja yang bersangkutan."]}]}, "041": {"judul": "Melakukan Konsultasi Karir", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam memberikan arahan kepada pekerja dalam mengelola karir berdasarkan model dan tuntutan kompetensi jabatan.", "elemen": [{"title": "Menyiapkan data dan informasi untuk kepentingan konsultasi karir pekerja", "kuk": ["Data dan informasi terkait dengan minat karir dan rekam jejak pekerja dianalisis berdasarkan Standar Operasional Prosedur (SOP).", "Hasil analisis dan kesenjangan kompetensi yang teridentifikasi disiapkan sebagai bahan konsultansi kepada pekerja dan/atau atasannya."]}, {"title": "Melakukan konsultasi karir kepada pekerja", "kuk": ["Kesenjangan kompetensi dikomunikasikan kepada pekerja dan/atau atasannya.", "Rencana pengembangan pekerja disepakati berdasarkan hasil diskusi pekerja bersama atasan pekerja, sesuai ketentuan yang berlaku.", "Kemajuan proses pengembangan dipantau untuk memastikan pencapaiannya"]}]}, "042": {"judul": "Membuat Kesepakatan Kerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam membuat kesepakatan kerja sesuai kebutuhan organisasi.", "elemen": [{"title": "Menentukan jenis hubungan kerja", "kuk": ["Jenis hubungan kerja diidentifikasi sesuai ketentuan perundang-undangan yang berlaku", "Jenis hubungan kerja ditentukan sesuai kebutuhan organisasi"]}, {"title": "Membuat perjanjian kerja", "kuk": ["Syarat-syarat dan kondisi kesepakatan kerja disusun sesuai format perjanjian kerja yang berlaku.", "Perjanjian kerja disepakati sesuai dengan hubungan kerja yang ditentukan"]}]}, "043": {"judul": "Menyusun Peraturan Perusahaan dan/atau Perjanjian Kerja Bersama", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menyusun peraturan perusahaan dan atau perjanjian kerja bersama sesuai dengan kebutuhan.", "elemen": [{"title": "Menyusun peraturan perusahaan dan atau perjanjian kerja bersama", "kuk": ["Konten peraturan perusahaan dan atau perjanjian kerja bersama diidentifikasi sesuai dengan kebutuhan organisasi dan masukan dari pemangku kepentingan.", "Peraturan perusahaan dan atau perjanjian kerja bersama disusun atau dirundingkan untuk kemudian diajukan ke instansi yang berwenang untuk mendapatkan pengesahan dan bukti terdaftar."]}, {"title": "Menerapkan peraturan perusahaan dan atau perjanjian kerja bersama", "kuk": ["Peraturan perusahaan dan atau perjanjian kerja bersama yang telah disusun dan atau disepakati diajukan ke instansi yang berwenang untuk mendapatkan pengesahan dan bukti terdaftar.", "Program sosialisasi peraturan perusahaan dan atau perjanjian kerja bersama yang telah disahkan dan atau didaftarkan dilaksanakan sesuai strandar operasional prosedur yang berlaku."]}]}, "044": {"judul": "Membangun Komunikasi Organisasi yang Efektif", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam membangun komunikasi organisasi yang efektif, sesuai dengan strategi dan percapaian sasaran organisasi.", "elemen": [{"title": "Menentukan konten dan media komunikasi efektif", "kuk": ["Konten dan media komunikasi yang sesuai diidentifikasi berdasarkan kebutuhan organisasi", "Konten dan media komunikasi ditentukan sesuai dengan tujuan komunikasi"]}, {"title": "Melakukan komunikasi peraturan dan kebijakan organisasi kepada seluruh jajaran pemangku kepentingan internal", "kuk": ["Target komunikasi ditentukan sesuai dengan tuntutan komunikasi", "Komunikasi dilakukan sesuai dengan strandar operasional prosedur yang berlaku"]}]}, "045": {"judul": "Menjalin Kerjasama Pengusaha dan Pekerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menjalin kerjasama pengusaha dan pekerja melalui sarana LKS Bipartit.", "elemen": [{"title": "Menetapkan forum komunikasi, konsultasi, dan musyawarah pekerja dan pengusaha melalui sarana LKS bipartit", "kuk": ["Struktur LKS Bipartit dalam organisasi ditetapkan sesuai peraturan perundang- undangan yang berlaku.", "Mekanisme pelaksanaan Komunikasi, konsultasi dan musyawarah pekerja dan pengusaha disepakati."]}, {"title": "Melaksanakan forum komunikasi, konsultasi, dan musyawarah pekerja dan pengusaha melalui sarana LKS bipartit", "kuk": ["Komunikasi, konsultasi, dan musyawarah dengan pekerja, wakil pekerja atau serikat pekerja dilaksanakan secara berkala sesuai pedoman kesepakatan dan peraturan perundang-undangan yang berlaku.", "Proses pelaksanaan komunikasi, konsultasi, dan musyawarah didokumentasikan untuk proses tindaklanjut sesuai kesepakatan para pihak terkait."]}]}, "046": {"judul": "Menjalin Kerjasama Tripartit", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menjalin kerjasama LKS Tripartit dengan semua pemangku kepentingan bidang MSDM.", "elemen": [{"title": "Membangun kerjasama dan komunikasi hubungan Industrial melalui sarana Tripartit", "kuk": ["Mekanisme kerjasama dan komunikasi dengan semua pemangku kepentingan bidang MSDM ditetapkan.", "Kerjasama dan komunikasi dengan semua pemangku kepentingan bidang MSDM dilakukan sesuai dengan kebutuhan organisasi."]}, {"title": "Melaksanakan hubungan kelembagaan dalam membangun kerjasama dan komunikasi hubungan Industrial melalui sarana Tripartit", "kuk": ["Penanganan penyelesaian permasalahan hubungan industrial dengan pekerja, dan atau serikat pekerja yang membutuhkan peran organisasi pengusaha dan instansi pemerintah di konsultasikan guna mencari titik temu penyelesaiannya.", "Proses pelaksanaan kerjasama dan komunikasi didokumentasikan termasuk saran-saran peningkatan hubungan antara semua pemangku kepentingan tripartit."]}]}, "047": {"judul": "Menangani Keluhan Pekerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menangani keluhan pekerja.", "elemen": [{"title": "Menganalisis keluhan pekerja yang diterima", "kuk": ["Keluhan pekerja yang diterima diidentifikasi sesuai standar operasional prosedur.", "Hasil identifikasi keluhan pekerja dianalisis untuk menemukan akar permasalahan sesuai kategori perselisihan Hubungan Industrial."]}, {"title": "Menangani keluhan pekerja", "kuk": ["Alternatif penyelesaian keluhan pekerja ditentukan berdasarkan hasil analisis", "Alternatif terbaik penyelesaian keluhan pekerja dilaksanaan sesuai standar operasional prosedur yang berlaku."]}]}, "048": {"judul": "Mengelola Proses Pelaksanaan Tindakan Disiplin", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengelola proses pelaksanaan tindakan disiplin.", "elemen": [{"title": "Mengelola proses penegakan disiplin", "kuk": ["Indikasi pelanggaran disiplin diteliti untuk menentukan jenis pelanggaran disiplin dan tingkat pemberian sanksi sesuai daftar pelangaran disiplin.", "Hasil penelitian direkomendasikan kepada pemangku jabatan terkait untuk mendapatkan persetujuan pelaksanaan penetapan pemberian sanksi"]}, {"title": "Memfasilitasi penerapan sanksi disiplin", "kuk": ["Pemberian sanksi disiplin difasilitasi agar atasan pelanggar disiplin dapat menyampaikannya sesuai dengan standar standar operasional prosedur", "Proses pemberian sanksi pelanggaran disiplin didokumentasi sesuai dengan standar operasional prosedur organisasi."]}]}, "049": {"judul": "Melaksanakan Proses Pemutusan Hubungan Kerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam melaksanakan proses pemutusan hubungan kerja sesuai dengan ketentuan perundang- undangan yang berlaku.", "elemen": [{"title": "Menentukan keputusan PHK", "kuk": ["Keputusan PHK dianalisis sesuai dengan peraturan perundang-undangan yang berlaku.", "Keputusan PHK direkomendasikan sesuai hasil analisis untuk mendapatkan persetujuan otoritas organisasi yang berwenang."]}, {"title": "Melaksanakan Proses pemutusan hubungan kerja", "kuk": ["Keputusan PHK yang sudah disetujui dilaksanakan sesuai standar operasional prosedur organisasi.", "Penetapan PHK didokumentasikan sesuai dengan standar operasional prosedur organisasi."]}]}, "050": {"judul": "Mengelola Masalah Perselisihan Hubungan Industrial Antar Pemangku Kepentingan di Organisasi", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menyelesaian kasus perselisihan antara pemangku kepentingan di organisasi sesuai dengan proses penyelesaian yang dibutuhkan berdasarkan ketentuan perundang-undangan yang berlaku.", "elemen": [{"title": "Menentukan pendekatan penyelesaian perselisihan hubungan Industrial", "kuk": ["Masalah perselisihan hubungan industrial dianalisis sesuai dengan peraturan perundang-undangan yang berlaku.", "Penyelesaian perselisihan hubungan industrial direkomendasikan sesuai hasil analisis untuk mendapatkan persetujuan dari otoritas organisasi yang berwenang."]}, {"title": "Melaksanakan penyelesaian perselisihan Hubungan Industrial", "kuk": ["Penyelesaian perselisihan dilaksanakan sesuai peraturan perundang-undangan yang berlaku.", "Pelaksanaan penyelesaian perselisihan didokumentasikan sesuai dengan ketentuan proses penyelesaiannya."]}]}, "051": {"judul": "Memfasilitasi Pengelolaan Kepuasan dan Keterlekatan Pekerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam memfasilitasi pengelolaan kepuasan dan keterlekatan pekerja dalam mendorong tercapainya peningkatan kepuasan dan keterlekatan pekerja.", "elemen": [{"title": "Mengukur kepuasan dan keterlekatan pekerja terhadap organisasi", "kuk": ["Pengukuran kepuasan dan keterlekatan pekerja disiapkan sesuai dengan kebutuhan organisasi", "Hasil pengukuran kepuasan dan keterlekatan dianalisis untuk ditindaklanjuti"]}, {"title": "Memelihara tingkat kepuasan dan keterlekatan terhadap organisasi secara berkelanjutan", "kuk": ["Rencana tindak lanjut hasil pengukuran kepuasan dan keterlekatan pekerja disusun sesuai dengan kebutuhan organisasi", "Kegiatan pemeliharaan kepuasan dan keterlekatan pekerja terhadap organisasi dilaksanakan secara berkelanjutan sesuai dengan ketersediaan sumberdaya di organisasi"]}]}, "052": {"judul": "Mengelola Keseimbangan Antara Pekerjaan Dan Kehidupan Pribadi Pekerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam melaksanakan dan menjaga keseimbangan antara pekerjaan dan kehidupan pribadi pekerja, sebagai upaya organisasi untuk meningkatkan kesejahteraan sosial pekerja.", "elemen": [{"title": "Menentukan program dan prosedur keseimbangan antara pekerjaan dan kehidupan pribadi pekerja", "kuk": ["Prosedur dan program yang mendorong keseimbangan antara pekerjaan dan kehidupan pribadi dirumuskan.", "Prosedur dan program kerja guna menjaga keseimbangan antara aktivitas kerja dan kehidupan pribadi direkomendasikan untuk mendapatkan persetujuan otoritas organisasi yang berwenang."]}, {"title": "Memfasilitasi penerapan Prosedur dan Program keseimbangan antara pekerjaan dan kehidupan pribadi", "kuk": ["Prosedur dan program untuk membangun keseimbangan antara aktivitas kerja dan kehidupan pribadi pekerja, disosialisasikan kepada seluruh pemangku kepentingan.", "Prosedur dan program membangun keseimbangan antara aktivitas kerja dan kehidupan pribadi pekerja, diterapkan bekerjasama dengan pihak-pihak terkait."]}]}, "053": {"judul": "Mengelola Pelaksanaan Alihdaya atau Outsourcing", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengelola pelaksanaan alihdaya atau outsourcing berupa penyerahan sebagian pekerjaan kepada pihak ketiga atau organisasi penyedia jasa.", "elemen": [{"title": "Merekomendasikan pekerjaan penunjang yang dapat dialihdayakan", "kuk": ["Pekerjaan utama dan pekerjaan pendukung didentifikasi sesuai alur kegiatan proses pelaksanaan pekerjaan.", "Pekerjaan penunjang direkomendasikan untuk dialihdayakan sesuai kebijakan pengadaan SDM organisasi."]}, {"title": "Melaksanakan penyerahan sebagian pekerjaan kepada pihak ketiga atau organisasi penyedia jasa", "kuk": ["Kontrak pemborongan pekerjaan dan atau penyedia jasa tenaga kerja berdasarkan kebutuhan organisasi dengan mengacu pada ketentuan perundang-undangan yang berlaku dilaksanakan.", "Proses kelangsungan kontrak difasilitasi termasuk jika terjadi penggantian pihak ketiganya sesuai kebutuhan organisasi."]}]}, "054": {"judul": "Menyelesaikan Mogok Kerja dan/atau Lock-out", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menyelesaikan mogok kerja dan atau lock-out.", "elemen": [{"title": "Melakukan klarifikasi rencana mogok kerja dan atau pelaksanaan lock-out di lingkungan perusahaan", "kuk": ["Penyebab mogok kerja dan atau pelaksanaan lock-out diidentifikasi apakah telah sesuai dengan ketentuan perundang-undangan yang berlaku.", "Hasil identifikasi penyebab mogok kerja dan atau pelaksanaan lock-out dianalisis apakah telah memenuhi dan sesuai dengan ketentuan perundang-undangan yang berlaku dalam pelaksanaannya"]}, {"title": "Melakukan pencegahan dan penanganan mogok kerja dan atau pelaksana-an lock-out di lingkungan perusahaan", "kuk": ["Langkah-langkah penanganan penyelesaian mogok kerja dan atau pelaksanaan lock-out dilakukan", "Proses penanganan dan penyelesaian mogok kerja dan atau lock-out didokumentasikan sesuai peraturan perundang-undangan yang berlaku."]}]}, "055": {"judul": "Mengembangkan Sistem Informasi Pekerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam mengembangkan Sistem Informasi Pekerja (SIP) sesuai dengan proses bisnis Manajemen SDM dan sesuai dengan kebutuhan organisasi.", "elemen": [{"title": "Merumuskan kebutuhan Sistem Informasi Pekerja sesuai dengan kebutuhan organisasi", "kuk": ["Kebutuhan Sistem Informasi Pekerja diidentifikasi berdasarkan proses bisnis Manajemen SDM dan sesuai dengan kebutuhan organisasi.", "Hasil identifikasi kebutuhan Sistem Informasi Pekerja untuk Manajemen SDM dirumuskan."]}, {"title": "Mengembangkan Sistem Informasi Pekerja", "kuk": ["Sistem informasi pekerja direkomendasikan sesuai dengan hasil identifikasi dan perumusan kebutuhan.", "Pengembangan Sistem Informasi Pekerja yang telah mendapat persetujuan dilaksanakan."]}]}, "056": {"judul": "Memfasilitasi Penggunaan Sistem Informasi Pekerja", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam memfasilitasi penggunaan Sistem Informasi Pekerja sesuai dengan kebutuhan organisasi.", "elemen": [{"title": "Mengoperasikan sistem informasi pekerja", "kuk": ["Sistem Informasi Pekerja untuk Manajemen SDM yang sudah ada dapat dioperasikan sesuai ketentuan yang berlaku.", "Cara penggunaan dan pengoperasian Sistem Informasi Pekerja Sistem Informasi Pekerja disosialisasikan kepada para pengguna.", "Prosedur penggunaan dan pengoperasian Sistem Informasi Pekerja diterapkan sesuai ketentuan yang berlaku.", "Penggunaan dan pengoperasian Sistem Informasi Pekerja dimonitor."]}, {"title": "Memfasilitasi penggunaan sistem informasi pekerja", "kuk": ["Fasilitas dan sarana bantuan dan bimbingan untuk para pengguna Sistem Informasi Pekerja dibuat untuk memastikan penggunaan Sistem Informasi Pekerja secara optimal.", "Survei layanan penggunaan Sistem Informasi Pekerja dilakukan secara periodik sesuai kebutuhan organisasi untuk evaluasi dan perbaikan."]}, {"title": "Melakukan pengkinian data sistem informasi pekerja", "kuk": ["Setiap perubahan data atau informasi pekerja yang sudah mendapat persetujuan dimasukkan (data entry) di Sistem Informasi Pekerja untuk pembaharuan dan pengkinian data.", "Setiap ada perubahan dan pengkinian data pekerja di Sistem Informasi Pekerja perlu diverifikasi untuk memastikan akurasi informasi dan perlu didokumentasikan. 233"]}]}, "057": {"judul": "Melakukan Administrasi Pengupahan", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam melakukan administrasi pengupahan sesuai dengan ketentuan yang berlaku di organisasi.", "elemen": [{"title": "Mengkompilasi ketentuan dan prosedur administrasi pengupahan", "kuk": ["Ketentuan dan prosedur kerja tentang pengupahan diidentifikasi.", "Ketentuan dan prosedur kerja administrasi pengupahan dikompilasi."]}, {"title": "Melaksanakan administrasi pengupahan", "kuk": ["Upah dihitung sesuai dengan ketentuan yang berlaku di organisasi.", "Pembayaran upah pekerja dilakukan secara akurat dan tepat waktu sesuai ketentuan yang berlaku.", "Bukti-bukti dan dokumen pelaksanaan pembayaran upah pekerja didokumentasikan."]}]}, "058": {"judul": "Melakukan Administrasi Jaminan Sosial", "deskripsi": "Unit kompetensi ini merupakan kemampuan yang didasari atas pengetahuan, keterampilan dan sikap kerja yang dibutuhkan untuk mengurus kepesertaan dan manfaat serta melakukan administrasi jaminan sosial.", "elemen": [{"title": "Mendaftarkan program jaminan sosial.", "kuk": ["Ketentuan dan aturan tentang kepesertaan dan manfaat program jaminan sosial dipahami dengan seksama.", "Pendaftaran kepesertaan program jaminan sosial dilaksanakan dengan melengkapi data perusahaan, data pekerja dan upah pekerja sesuai ketentuan.", "Kartu kepesertaan anggota jaminan sosial dari badan penyelenggara dibagikan kepada pekerja."]}, {"title": "Melakukan administrasi kepesertaan jaminan sosial.", "kuk": ["Pembayaran iuran program jaminan sosial dilakukan sesuai dengan ketentuan yang berlaku.", "Penerimaan manfaat program jaminan sosial dipastikan sampai kepada peserta atau ahli waris yang berhak.", "Pelaksanaan administrasi jaminan sosial didokumentasikan"]}]}, "059": {"judul": "Melakukan Administrasi Penerapan Kebijakan MSDM", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam melakukan administrasi penerapan kebijakan MSDM sesuai ketentuan yang berlaku.", "elemen": [{"title": "Mengkompilasi ketentuan administrasi penerapan kebijakan MSDM", "kuk": ["Ketentuan dan prosedur kerja berkaitan dengan administrasi penerapan kebijakan MSDM diidentifikasi.", "Prosedur kerja dan bagan alur proses yang berkaitan dengan pengelolaan administrasi penerapan kebijakan MSDM dikompilasi."]}, {"title": "Melaksanakan administrasi kebijakan MSDM", "kuk": ["Kegiatan administrasi penerapan kebijakan MSDM dilaksanakan secara akurat dan tepat waktu sesuai prosedur kerja yang berlaku.", "Administrasi penerapan kebijakan MSDM didokumentasikan sesuai prosedur."]}]}, "060": {"judul": "Menyiapkan Data Penyusunan Anggaran Tahunan SDM", "deskripsi": "Unit ini berhubungan dengan pengetahuan, keterampilan dan sikap kerja dalam menyiapkan usulan anggaran tahunan SDM untuk tahun yang akan datang sesuai dengan kemampuan dan kebutuhan organisasi.", "elemen": [{"title": "Menyiapkan data-data penghitungan untuk penyusunan anggaran tahunan SDM", "kuk": ["Realisasi anggaran sampai dengan tahun berjalan dikompilasi sesuai dengan komponan dan data-data yang berkaitan dengan mata anggaran tahunan SDM", "Data hasil kompilasi tahun berjalan dan rencana kegiatan MSDM tahun berikutnya dianalisis untuk menjadi landasan pengajuan anggaran tahun berikutnya"]}, {"title": "Menyajikan data anggaran tahunan SDM", "kuk": ["Hasil analisis digunakan untuk menyususn rencana anggaran SDM tahun berikutnya.", "Data anggaran SDM tahun anggaran berikutnya disajikan untuk landasan penyusunan anggaran tahunan MSDM tahun berikutnya"]}]}, "061": {"judul": "Menangani Administrasi Pekerja Antar Negara", "deskripsi": "Unit kompetensi ini berhubungan dengan pengetahuan, keterampilan, dan sikap kerja yang dibutuhkan dalam menangani administrasi pekerja antar negara sesuai dengan ketentuan yang berlaku di organisasi.", "elemen": [{"title": "Menyiapkan administrasi pekerja antar negara", "kuk": ["Dokumen dan persyaratan untuk bekerja antar negara dilengkapi sesuai peraturan dan perundang-undangan yang berlaku", "Pekerja yang akan bekerja antar negara dibekali dengan informasi yang diperlukan."]}, {"title": "Menangani administrasi pengiriman pekerja antar negara", "kuk": ["Persyaratan, hak-hak, dan kewajiban pekerja antar negara dipenuhi sesuai kebijakan organisasi", "Pelaksanaan penugasan pekerja antar negara didokumentasikan."]}]}}, "pillars": [{"name": "Strategi & Kebijakan MSDM", "units": ["001", "002", "003"]}, {"name": "Pengembangan Organisasi", "units": ["004", "005", "006", "007", "008", "009", "015", "016"]}, {"name": "Perencanaan & Pengadaan SDM", "units": ["010", "011", "012", "013", "014", "017", "018", "019", "020", "021"]}, {"name": "Remunerasi", "units": ["022", "023", "024", "025"]}, {"name": "Manajemen Kinerja", "units": ["026", "027", "028", "029", "030"]}, {"name": "Pembelajaran & Pengembangan", "units": ["031", "032", "033", "034", "035", "036"]}, {"name": "Manajemen Talenta & Karier", "units": ["037", "038", "039", "040", "041"]}, {"name": "Hubungan Industrial", "units": ["042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054"]}, {"name": "Administrasi & Sistem Informasi SDM", "units": ["055", "056", "057", "058", "059", "060", "061"]}], "levels": [{"id": 3, "roman": "III", "okupasi": "Staf SDM", "alias": "Staf (Administrasi) SDM - Pelaksana / Officer / Assistant", "deskripsi": "Memiliki pengetahuan operasional dasar MSDM dan mampu melaksanakan serangkaian tugas spesifik berdasarkan prosedur kerja, dengan pengawasan tidak langsung.", "peran": ["Melaksanakan fungsi klerikal dan administrasi MSDM sesuai instruksi kerja yang berlaku di organisasi.", "Melakukan pencatatan, pengarsipan, dokumentasi, dan pembaruan data untuk mendukung fungsi-fungsi MSDM."], "jabatan": ["Staf SDM", "Staf Pengembangan Organisasi", "Staf Perencanaan SDM", "Staf Rekrutmen & Seleksi", "Staf Remunerasi / Comp & Ben", "Staf Penggajian (Payroll)", "Staf Pelatihan & Pengembangan", "Staf Manajemen Talenta / Talent Acquisition", "Staf HRIS", "Staf Hubungan Industrial"], "rule": {"inti": 2, "pilihan": 2}, "inti": ["010", "058"], "pilihan": [{"kelompok": "A", "units": ["011", "013"]}, {"kelompok": "B", "units": ["017"]}, {"kelompok": "C", "units": ["026"]}, {"kelompok": "D", "units": ["033"]}, {"kelompok": "E", "units": ["044", "051"]}, {"kelompok": "F", "units": ["056", "057", "059", "060", "061"]}]}, {"id": 4, "roman": "IV", "okupasi": "Supervisor SDM", "alias": "Supervisor / Analis SDM - Kepala Seksi / Spesialis", "deskripsi": "Menguasai prinsip-prinsip dasar bidang MSDM, mampu menyelesaikan tugas berlingkup cukup luas dengan menganalisis informasi secara terbatas, dan dapat berperan sebagai penyelia atas hasil kerja orang lain.", "peran": ["Melaksanakan aktivitas MSDM sesuai standar dan prosedur yang berlaku di organisasi.", "Melaksanakan kegiatan administrasi dalam manajemen perubahan dan/atau transformasi organisasi.", "Bekerja sama dengan fungsi lain dalam melaksanakan kegiatan MSDM.", "Mengoordinasi pelaksanaan fungsi klerikal dan administrasi MSDM di lingkup tanggung jawabnya."], "jabatan": ["Supervisor/Analis SDM", "Supervisor/Analis Pengembangan Organisasi", "Supervisor/Analis Perencanaan SDM", "Supervisor/Analis Rekrutmen & Seleksi", "Supervisor/Analis Remunerasi / Comp & Ben", "Supervisor/Analis Payroll", "Supervisor/Analis Pelatihan & Pengembangan", "Supervisor/Analis Manajemen Talenta / Talent Acquisition", "Supervisor/Analis HRIS", "Supervisor/Analis Hubungan Industrial", "HR Business Partner - level Supervisor"], "rule": {"inti": 2, "pilihan": 3}, "inti": ["010", "013"], "pilihan": [{"kelompok": "A", "units": ["011", "014"]}, {"kelompok": "B", "units": ["017", "018", "020", "021"]}, {"kelompok": "C", "units": ["022", "023"]}, {"kelompok": "D", "units": ["026", "027", "029"]}, {"kelompok": "E", "units": ["031", "033", "034"]}, {"kelompok": "F", "units": ["035", "036", "037"]}, {"kelompok": "G", "units": ["042", "044", "047", "048", "051", "052", "053"]}, {"kelompok": "H", "units": ["056", "057", "058", "059", "060", "061"]}]}, {"id": 5, "roman": "V", "okupasi": "Kepala Bagian / Analis Senior SDM", "alias": "Kepala Bagian / Analis Senior - Kepala Sub Departemen / Spesialis Senior", "deskripsi": "Menguasai konsep teoritis dan praktikal MSDM, mampu menyelesaikan pekerjaan berlingkup luas, memilih metode yang sesuai, mengelola kelompok kerja, dan menyusun laporan tertulis secara komprehensif.", "peran": ["Menyempurnakan sistem dan menjalankan program MSDM sesuai strategi dan kebijakan yang ditetapkan organisasi.", "Bekerja sama dengan tim manajemen dalam melaksanakan program MSDM.", "Mewakili organisasi dalam interaksi dengan pihak internal dan eksternal sesuai wewenangnya.", "Menyusun anggaran dan sumber daya untuk fungsi MSDM yang menjadi tanggung jawabnya."], "jabatan": ["Kepala Bagian/Analis Senior SDM", "Kepala Bagian/Analis Senior Pengembangan Organisasi", "Kepala Bagian/Analis Senior Perencanaan SDM", "Kepala Bagian/Analis Senior Rekrutmen & Seleksi", "Kepala Bagian/Analis Senior Remunerasi / Comp & Ben", "Kepala Bagian/Analis Senior Payroll", "Kepala Bagian/Analis Senior Pelatihan & Pengembangan", "Kepala Bagian/Analis Senior Manajemen Talenta / Talent Acquisition", "Kepala Bagian/Analis Senior HRIS", "Kepala Bagian/Analis Senior Hubungan Industrial", "HR Business Partner - level Kepala Bagian"], "rule": {"inti": 4, "pilihan": 6}, "inti": ["010", "013", "026", "031"], "pilihan": [{"kelompok": "A", "units": ["001", "003"]}, {"kelompok": "B", "units": ["008", "009", "011", "012", "014", "015", "016"]}, {"kelompok": "C", "units": ["017", "018", "019", "020", "021"]}, {"kelompok": "D", "units": ["022", "023", "024", "025"]}, {"kelompok": "E", "units": ["027", "028", "029", "030"]}, {"kelompok": "F", "units": ["032", "033", "034"]}, {"kelompok": "G", "units": ["035", "036", "037", "038", "039"]}, {"kelompok": "H", "units": ["042", "043", "044", "046", "047", "048", "049", "050", "051", "052", "053"]}, {"kelompok": "I", "units": ["060"]}]}, {"id": 6, "roman": "VI", "okupasi": "Manajer SDM", "alias": "Manajer - Kepala Departemen / Kepala Bidang / Kepala Biro", "deskripsi": "Menguasai konsep teoritis MSDM secara mendalam dan terintegrasi, mampu mengambil keputusan strategis berdasarkan analisis informasi dan data, serta bertanggung jawab atas pencapaian hasil kerja organisasi di bidang MSDM.", "peran": ["Mengembangkan kebijakan MSDM sesuai strategi MSDM organisasi.", "Mengoordinasi dan memfasilitasi proses perubahan dan/atau transformasi organisasi.", "Mengelola fungsi MSDM dan memfasilitasi tim manajemen dalam menerapkan kebijakan MSDM.", "Berkontribusi pada perencanaan dan perumusan kebijakan fungsi MSDM.", "Mewakili organisasi kepada pihak eksternal untuk memitigasi risiko reputasi.", "Melakukan evaluasi dan memberikan rekomendasi strategis kepada manajemen.", "Mengusulkan anggaran dan sumber daya untuk kebutuhan MSDM."], "jabatan": ["Manajer SDM", "Manajer Pengembangan Organisasi", "Manajer Perencanaan & Pengendalian SDM", "Manajer Rekrutmen & Seleksi", "Manajer Remunerasi / Comp & Ben", "Manajer Pelatihan & Pengembangan", "Manajer Manajemen Talenta / Talent Acquisition", "Manajer HRIS", "Manajer Hubungan Industrial", "HR Business Partner - level Manajer"], "rule": {"inti": 6, "pilihan": 9}, "inti": ["010", "013", "011", "022", "026", "031"], "pilihan": [{"kelompok": "A", "units": ["001", "005", "006", "007"]}, {"kelompok": "B", "units": ["012", "015"]}, {"kelompok": "C", "units": ["020"]}, {"kelompok": "D", "units": ["023", "024", "025"]}, {"kelompok": "E", "units": ["027", "028", "029", "030"]}, {"kelompok": "F", "units": ["032", "033", "034"]}, {"kelompok": "G", "units": ["035", "037", "038", "039", "040"]}, {"kelompok": "H", "units": ["042", "043", "044", "045", "046", "047", "048", "051", "053", "054"]}, {"kelompok": "I", "units": ["055", "060"]}]}, {"id": 7, "roman": "VII", "okupasi": "General Manager SDM", "alias": "GM / CHRO / VP HR / Direktur SDM", "deskripsi": "Mampu mengelola bidang MSDM pada level korporasi secara strategis, komprehensif, dan terintegrasi; memecahkan permasalahan melalui pendekatan multidisipliner; serta mengambil keputusan strategis dengan akuntabilitas penuh.", "peran": ["Menetapkan strategi dan kebijakan MSDM sesuai strategi organisasi.", "Mengoptimalkan pengelolaan perubahan dan/atau transformasi organisasi.", "Memimpin, mengarahkan, mengevaluasi, dan mengembangkan tim manajemen.", "Berkontribusi pada perencanaan dan pengambilan keputusan strategis di level eksekutif puncak.", "Mewakili organisasi dalam interaksi dengan pihak eksternal.", "Melakukan analisis dan memberikan rekomendasi strategis kepada manajemen puncak.", "Menyetujui anggaran MSDM dan sumber daya organisasi."], "jabatan": ["General Manager (GM) SDM", "GM Talent Management", "Chief Human Resources Officer (CHRO)", "Vice President Human Resources", "Direktur SDM"], "rule": {"inti": 6, "pilihan": 9}, "inti": ["001", "005", "006", "007", "009", "044"], "pilihan": [{"kelompok": "A", "units": ["002", "003", "004"]}, {"kelompok": "B", "units": ["012", "015", "016"]}, {"kelompok": "C", "units": ["020"]}, {"kelompok": "D", "units": ["022", "023", "024", "025"]}, {"kelompok": "E", "units": ["026", "027", "028", "029", "030"]}, {"kelompok": "F", "units": ["031", "032", "033", "034"]}, {"kelompok": "G", "units": ["035", "037", "038", "039", "040", "041"]}, {"kelompok": "H", "units": ["042", "043", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054"]}, {"kelompok": "I", "units": ["055"]}]}]};
+
+/* ---------- pillar colors ---------- */
+const PILLAR_COLORS = ['#6366f1','#8b5cf6','#0ea5e9','#f59e0b','#ef4444','#22c55e','#ec4899','#f97316','#14b8a6'];
+const PILLAR_SHORTS = ['Strategi & Kebijakan','Pengembangan Organisasi','Perencanaan & Pengadaan','Remunerasi','Manajemen Kinerja','Pembelajaran','Talenta & Karier','Hubungan Industrial','Administrasi & SI SDM'];
+DATA.pillars.forEach((p,i)=>{ p.color = PILLAR_COLORS[i % PILLAR_COLORS.length]; p.short = PILLAR_SHORTS[i]; p.idx = i; });
+
+/* pillar lookup per unit */
+const pillarOfUnit = {};
+DATA.pillars.forEach(p => p.units.forEach(n => pillarOfUnit[n] = p.idx));
+
+/* per level: sets for membership */
+DATA.levels.forEach(L => {
+  L.intiSet = new Set(L.inti);
+  L.pilihanMap = {};   // unit -> kelompok
+  L.pilihan.forEach(g => g.units.forEach(n => L.pilihanMap[n] = g.kelompok));
+  L.allUnits = [...L.inti, ...L.pilihan.flatMap(g => g.units)];
+});
+
+/* pillar x level -> units */
+const cellUnits = {}; // key p:l
+DATA.pillars.forEach(p => DATA.levels.forEach(L => {
+  cellUnits[p.idx + ':' + L.id] = L.allUnits.filter(n => pillarOfUnit[n] === p.idx);
+}));
+
+/* ---------- modern HR roles (mapped to SKKNI units) ---------- */
+const ROLES = [
+  {name:'Staf Administrasi HR / People Ops', lv:'III', units:['056','057','058','059','060','061']},
+  {name:'Recruiter / Talent Acquisition', lv:'III–V', units:['010','017','018','019','020','021']},
+  {name:'Payroll & Benefits Specialist', lv:'III–IV', units:['024','057','058']},
+  {name:'HR Generalist', lv:'III–IV', units:['010','013','017','026','031','042','057','058']},
+  {name:'HRIS / People Analytics', lv:'III–V', units:['055','056','060']},
+  {name:'Comp & Ben / Remunerasi Specialist', lv:'IV–VI', units:['022','023','024','025']},
+  {name:'Learning & Development (L&D)', lv:'IV–VI', units:['031','032','033','034']},
+  {name:'Performance Management Specialist', lv:'IV–VI', units:['026','027','028','029','030']},
+  {name:'People Experience / Engagement', lv:'IV–V', units:['044','047','051','052']},
+  {name:'Industrial / Employee Relations', lv:'IV–VI', units:['042','043','045','046','047','048','049','050','053','054']},
+  {name:'HR Business Partner (HRBP)', lv:'IV–VI', units:['012','026','027','029','030','031','037','039','044','047','051']},
+  {name:'Talent Management / People Development', lv:'V–VI', units:['035','036','037','038','039','040','041']},
+  {name:'Organization Development (OD)', lv:'V–VII', units:['004','005','006','007','008','009','015','016']},
+  {name:'HR Manager / Head of HR', lv:'VI', units:['001','010','011','012','013','022','026','031','043']},
+  {name:'HR Director / CHRO', lv:'VII', units:['001','002','003','004','005','006','007','009','044']},
+];
+function roleMatches(){
+  return ROLES.map(r => {
+    const done = r.units.filter(unitDone).length;
+    return { ...r, done, score: done / r.units.length };
+  }).filter(r => r.done > 0).sort((a,b) => b.score - a.score || b.done - a.done).slice(0,3);
+}
+
+/* ---------- state ---------- */
+const STORE_KEY = 'jenjanghr-v1';
+let state = { checked: {}, activeLevel: 3, pillar: 0 };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+  if (saved && saved.checked) state = Object.assign(state, saved);
+} catch(e){}
+if (state.pillar == null) state.pillar = 0;
+function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const unitOf = n => DATA.units[n];
+const codeOf = n => `M.70SDM01.${n}.2`;
+const elemKey = (n,i) => n + ':' + i;
+function unitDone(n){
+  const u = unitOf(n);
+  return u.elemen.length > 0 && u.elemen.every((_,i) => state.checked[elemKey(n,i)]);
+}
+function unitProgress(n){
+  const u = unitOf(n);
+  return [u.elemen.filter((_,i)=>state.checked[elemKey(n,i)]).length, u.elemen.length];
+}
+function levelStats(L){
+  const intiDone = L.inti.filter(unitDone).length;
+  const pilihanDone = Object.keys(L.pilihanMap).filter(unitDone).length;
+  const need = L.rule.inti + L.rule.pilihan;
+  const have = intiDone + Math.min(pilihanDone, L.rule.pilihan);
+  return { intiDone, intiTotal: L.inti.length, pilihanDone, pilihanNeed: L.rule.pilihan,
+    pct: Math.round(100*have/need),
+    satisfied: intiDone === L.inti.length && pilihanDone >= L.rule.pilihan };
+}
+function estimate(){
+  let best = null;
+  for (const L of DATA.levels) if (levelStats(L).satisfied) best = L;
+  return best;
+}
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+/* ---------- sidebar ---------- */
+function renderSidebar(){
+  const best = estimate();
+  const target = DATA.levels.find(l => l.id === state.activeLevel);
+  const ts = levelStats(target);
+  const totalDone = Object.keys(DATA.units).filter(unitDone).length;
+  const cats = DATA.pillars.map(p => {
+    const done = p.units.filter(unitDone).length;
+    return `<button class="cat ${state.pillar===p.idx?'active':''}" data-p="${p.idx}" style="--cat-c:${p.color}">
+      <div class="row"><div class="nm"><span class="dot"></span><span>${p.name}</span></div>
+      <span class="ct ${done === p.units.length ? 'full' : ''}">${done === p.units.length ? '✓ lengkap' : done + '/' + p.units.length}</span></div>
+      <div class="bar"><i style="width:${p.units.length?100*done/p.units.length:0}%"></i></div>
+    </button>`;
+  }).join('');
+  $('#sidebar').innerHTML = `
+    <div class="side-h">Estimasi jenjang Anda</div>
+    <div class="big-status">
+      <div class="roman">${best ? 'Jenjang ' + best.roman : '—'}</div>
+      <div class="okc">${best ? best.okupasi : 'Belum ada jenjang terpenuhi'}</div>
+    </div>
+    <div class="side-h">Rekomendasi peran</div>
+    ${(() => {
+      const rm = roleMatches();
+      if (!rm.length) return `<div class="role-empty">Centang kompetensi untuk melihat peran HR yang paling cocok dengan profil Anda.</div>`;
+      return rm.map(r => `<div class="role">
+        <div class="row"><span class="nm">${r.name}</span><span class="ct">${Math.round(r.score*100)}%</span></div>
+        <div class="sub">Jenjang ${r.lv} · ${r.done}/${r.units.length} unit</div>
+        <div class="bar"><i style="width:${100*r.score}%"></i></div>
+      </div>`).join('');
+    })()}
+    <div class="side-h">Ringkasan</div>
+    <div class="kv"><span class="k">Unit terpenuhi</span><span class="v">${totalDone} / 61</span></div>
+    <div class="kv"><span class="k">Target: Jenjang ${target.roman}</span><span class="v">${ts.satisfied ? '✓ penuh' : ts.pct + '%'}</span></div>
+    <div class="kv"><span class="k">Unit inti target</span><span class="v">${ts.intiDone}/${ts.intiTotal}</span></div>
+    <div class="kv"><span class="k">Unit pilihan target</span><span class="v">${ts.pilihanDone}/min. ${ts.pilihanNeed}</span></div>
+    <div class="side-h">Kelompok fungsi</div>
+    ${cats}
+    <div class="side-note">Alat bantu refleksi karier — bukan asesmen resmi BNSP. Data tersimpan lokal di browser Anda.<br>Sumber: SKKNI 149/2020 &amp; Kepmenaker 297/2020. Terinspirasi <a href="https://www.pyn.ai/grow/">Pyn Grow</a>.</div>`;
+  document.querySelectorAll('.cat').forEach(c => c.addEventListener('click', () => {
+    state.pillar = +c.dataset.p; save(); renderSidebar(); renderWheel(); renderDetail();
+  }));
+}
+
+/* ---------- wheel ---------- */
+function arcPath(cx, cy, r0, r1, a0, a1){
+  const rad = a => (a - 90) * Math.PI / 180;
+  const x = (r,a) => cx + r * Math.cos(rad(a));
+  const y = (r,a) => cy + r * Math.sin(rad(a));
+  const large = (a1 - a0) > 180 ? 1 : 0;
+  return `M ${x(r0,a0)} ${y(r0,a0)} A ${r0} ${r0} 0 ${large} 1 ${x(r0,a1)} ${y(r0,a1)}
+          L ${x(r1,a1)} ${y(r1,a1)} A ${r1} ${r1} 0 ${large} 0 ${x(r1,a0)} ${y(r1,a0)} Z`;
+}
+function hexA(hex, a){
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+function renderWheel(){
+  const size = 484, cx = size/2, cy = size/2;
+  const r0 = 74, ringW = 26, gap = 2.4;
+  const spine = 26; // degrees reserved at top for the growth axis
+  const wedge = (360 - spine) / DATA.pillars.length;
+  const best = estimate();
+  const rad = a => (a - 90) * Math.PI / 180;
+  let cells = '', checks = '';
+  DATA.pillars.forEach(p => {
+    const a0 = spine/2 + p.idx * wedge + gap/2, a1 = spine/2 + (p.idx+1) * wedge - gap/2;
+    DATA.levels.forEach((L, li) => {
+      const rIn = r0 + li*(ringW+2), rOut = rIn + ringW;
+      const units = cellUnits[p.idx + ':' + L.id];
+      let fill, extra = '', cls = 'cell';
+      if (!units.length){
+        fill = 'none';
+        extra = ` stroke="${hexA(p.color, 0.25)}" stroke-dasharray="2.5 3" stroke-width="1"`;
+      } else {
+        const done = units.filter(unitDone).length;
+        const frac = done / units.length;
+        fill = hexA(p.color, 0.13 + 0.87*frac);
+        if (p.idx === state.pillar) cls += ' sel';
+        if (done === units.length){
+          const am = (a0 + a1) / 2, rm = (rIn + rOut) / 2;
+          checks += `<text class="cell-check" x="${cx + rm*Math.cos(rad(am))}" y="${cy + rm*Math.sin(rad(am)) + 4}" text-anchor="middle">✓</text>`;
+        }
+      }
+      cells += `<path class="${cls}" d="${arcPath(cx,cy,rOut,rIn,a0,a1)}" fill="${fill}"${extra}
+        data-p="${p.idx}" data-l="${L.id}"><title>${p.name} · Jenjang ${L.roman}${units.length ? ` — ${units.filter(unitDone).length}/${units.length} unit` : ' — tidak ada unit'}</title></path>`;
+    });
+  });
+  // growth axis in the reserved spine: arrow from inner to outer + ring labels
+  const rMax = r0 + (DATA.levels.length-1)*(ringW+2) + ringW;
+  let labels = `<defs><marker id="arrowhead" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+      <path d="M0.5,0.8 L6.5,3.5 L0.5,6.2" fill="none" stroke="var(--faint)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <line x1="${cx}" y1="${cy - (r0 - 12)}" x2="${cx}" y2="${cy - (rMax + 12)}" stroke="var(--faint)" stroke-width="1.3" marker-end="url(#arrowhead)"/>
+    <text class="ring-label start-label" x="${cx}" y="${cy - r0 + 14}" text-anchor="middle">MULAI</text>`;
+  DATA.levels.forEach((L, li) => {
+    const r = r0 + li*(ringW+2) + ringW/2;
+    labels += `<text class="ring-label" x="${cx}" y="${cy - r + 3.5}" text-anchor="middle">${L.roman}</text>`;
+  });
+  // curved kelompok-fungsi labels around the outside of the wheel
+  const px = (r,a) => cx + r * Math.cos(rad(a));
+  const py = (r,a) => cy + r * Math.sin(rad(a));
+  let catArcs = '<defs>', catTexts = '';
+  DATA.pillars.forEach(p => {
+    const a0 = spine/2 + p.idx * wedge + gap/2, a1 = spine/2 + (p.idx+1) * wedge - gap/2;
+    const mid = (a0 + a1) / 2;
+    const flip = mid > 100 && mid < 260; // bottom half: reverse arc so text stays upright
+    const r = flip ? rMax + 15 : rMax + 7;
+    const d = flip
+      ? `M ${px(r,a1)} ${py(r,a1)} A ${r} ${r} 0 0 0 ${px(r,a0)} ${py(r,a0)}`
+      : `M ${px(r,a0)} ${py(r,a0)} A ${r} ${r} 0 0 1 ${px(r,a1)} ${py(r,a1)}`;
+    catArcs += `<path id="lblArc${p.idx}" d="${d}" fill="none"/>`;
+    catTexts += `<text class="cat-label ${p.idx === state.pillar ? 'sel' : ''}" fill="${p.color}" data-p="${p.idx}">
+      <textPath href="#lblArc${p.idx}" startOffset="50%" text-anchor="middle">${p.short}</textPath></text>`;
+  });
+  catArcs += '</defs>';
+  const hub = best
+    ? `<text class="hub-label" x="${cx}" y="${cy-16}" text-anchor="middle">SAAT INI</text>
+       <text class="hub-roman" x="${cx}" y="${cy+18}" text-anchor="middle">${best.roman}</text>`
+    : `<text class="hub-label" x="${cx}" y="${cy-10}" text-anchor="middle">MULAI</text>
+       <text class="hub-sub" x="${cx}" y="${cy+10}" text-anchor="middle">centang kompetensi</text>
+       <text class="hub-sub" x="${cx}" y="${cy+26}" text-anchor="middle">yang Anda kuasai</text>`;
+  $('#wheelWrap').innerHTML = `<svg viewBox="0 0 ${size} ${size}">${catArcs}${cells}${checks}${labels}${hub}${catTexts}</svg>`;
+  document.querySelectorAll('.cell').forEach(c => c.addEventListener('click', () => {
+    state.pillar = +c.dataset.p;
+    state.activeLevel = +c.dataset.l;
+    save(); renderAll();
+  }));
+  document.querySelectorAll('.cat-label').forEach(t => t.addEventListener('click', () => {
+    state.pillar = +t.dataset.p; save(); renderAll();
+  }));
+}
+
+/* ---------- level strip ---------- */
+function renderStrip(){
+  $('#lvStrip').innerHTML = DATA.levels.map(L => {
+    const s = levelStats(L);
+    return `<button class="lv-seg ${L.id===state.activeLevel?'target':''} ${s.satisfied?'full':''}" data-l="${L.id}">
+      <div class="t"><span>${L.roman} · ${{3:'Staf',4:'Supervisor',5:'Kabag',6:'Manajer',7:'GM'}[L.id]}</span><small>${s.satisfied?'✓':s.pct+'%'}</small></div>
+      <div class="bar"><i style="width:${s.pct}%"></i></div>
+    </button>`;
+  }).join('');
+  document.querySelectorAll('.lv-seg').forEach(b => b.addEventListener('click', () => {
+    state.activeLevel = +b.dataset.l; save(); renderAll();
+  }));
+}
+
+/* ---------- detail panel ---------- */
+function unitCard(n){
+  const u = unitOf(n);
+  const [d,t] = unitProgress(n);
+  const done = unitDone(n);
+  const target = DATA.levels.find(l => l.id === state.activeLevel);
+  let tags = '';
+  if (target.intiSet.has(n)) tags += `<span class="tag inti">Inti · Jenjang ${target.roman}</span>`;
+  else if (target.pilihanMap[n]) tags += `<span class="tag pilihan">Pilihan ${target.pilihanMap[n]} · Jenjang ${target.roman}</span>`;
+  // tiny presence badges for other levels
+  DATA.levels.forEach(L => {
+    if (L.id === target.id) return;
+    if (L.intiSet.has(n)) tags += `<span class="tag">${L.roman} inti</span>`;
+    else if (L.pilihanMap[n]) tags += `<span class="tag">${L.roman}</span>`;
+  });
+  const elems = u.elemen.map((e,i) => `
+    <div class="elem"><label>
+      <input type="checkbox" data-u="${n}" data-i="${i}" ${state.checked[elemKey(n,i)]?'checked':''}>
+      <div><div class="e-title">${esc(e.title)}</div>
+      <ul>${e.kuk.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+    </label></div>`).join('');
+  return `<div class="unit ${done?'complete':''} ${state.openUnit===n?'open':''}" id="unit-${n}">
+    <button class="unit-head" data-toggle="${n}">
+      <div class="u-check">✓</div>
+      <div class="u-body">
+        <div class="u-title">${esc(u.judul)}</div>
+        <div class="u-tags">${tags}</div>
+      </div>
+      <div class="u-meta">${d}/${t}</div>
+      <svg class="u-chev" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="unit-detail">
+      <p class="desc">${esc(u.deskripsi)}</p>
+      ${elems}
+    </div>
+  </div>`;
+}
+function renderDetail(){
+  const p = DATA.pillars[state.pillar];
+  const target = DATA.levels.find(l => l.id === state.activeLevel);
+  // only units of this pillar that exist at the target jenjang
+  const units = cellUnits[p.idx + ':' + target.id];
+  const done = units.filter(unitDone).length;
+  let body;
+  if (!units.length){
+    const availableAt = DATA.levels.filter(L => cellUnits[p.idx + ':' + L.id].length);
+    body = `<div class="empty-cell">
+      <p><b>${p.name}</b> belum menjadi bagian dari okupasi <b>Jenjang ${target.roman} · ${target.okupasi}</b>. Sesuai KKNI, kelompok ini baru muncul di jenjang yang lebih tinggi.</p>
+      <p class="hint">Tersedia pada:</p>
+      <div class="lv-jump">${availableAt.map(L => `<button class="jump" data-l="${L.id}">Jenjang ${L.roman} · ${L.okupasi}</button>`).join('')}</div>
+    </div>`;
+  } else {
+    body = units.map(unitCard).join('');
+  }
+  $('#detail').innerHTML = `
+    <div class="detail-head" style="--cat-c:${p.color}">
+      <span class="cat-chip"><span class="dot"></span>Kelompok fungsi · Jenjang ${target.roman}</span>
+      <h3>${p.name}</h3>
+      <div class="sub">${units.length ? `${done}/${units.length} unit terpenuhi pada jenjang ini · klik unit untuk mencentang elemennya` : 'Tidak ada unit pada jenjang yang dipilih'}</div>
+    </div>
+    <div class="detail-body">${body}</div>`;
+  document.querySelectorAll('.jump').forEach(b => b.addEventListener('click', () => {
+    state.activeLevel = +b.dataset.l; save(); renderAll();
+  }));
+  document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+    const n = b.dataset.toggle;
+    state.openUnit = state.openUnit === n ? null : n;
+    b.closest('.unit').classList.toggle('open');
+  }));
+  document.querySelectorAll('.elem input').forEach(cb => cb.addEventListener('change', () => {
+    const key = elemKey(cb.dataset.u, +cb.dataset.i);
+    if (cb.checked) state.checked[key] = true; else delete state.checked[key];
+    save();
+    // update chrome without full re-render (keep scroll)
+    const n = cb.dataset.u;
+    const el = document.getElementById('unit-'+n);
+    if (el){
+      const [d,t] = unitProgress(n);
+      el.classList.toggle('complete', unitDone(n));
+      el.querySelector('.u-meta').textContent = `${d}/${t}`;
+    }
+    const sub = document.querySelector('.detail-head .sub');
+    if (sub && units.length){
+      const dNow = units.filter(unitDone).length;
+      sub.textContent = `${dNow}/${units.length} unit terpenuhi pada jenjang ini · klik unit untuk mencentang elemennya`;
+    }
+    renderSidebar(); renderWheel(); renderStrip();
+  }));
+}
+
+/* ---------- toolbar ---------- */
+$('#btnExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({app:'jenjanghr',v:1,checked:state.checked},null,1)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'jenjanghr-progres.json'; a.click();
+  toast('Progres diekspor');
+});
+$('#btnImport').addEventListener('click', () => $('#fileImport').click());
+$('#fileImport').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const j = JSON.parse(r.result);
+      if (j.app !== 'jenjanghr' || !j.checked) throw 0;
+      state.checked = j.checked; save(); renderAll(); toast('Progres berhasil diimpor');
+    } catch(_) { toast('File tidak valid'); }
+  };
+  r.readAsText(f); e.target.value = '';
+});
+$('#btnReset').addEventListener('click', () => {
+  if (confirm('Hapus semua centangan dan mulai dari awal?')){
+    state.checked = {}; save(); renderAll(); toast('Asesmen dimulai ulang');
+  }
+});
+
+/* ---------- onboarding ---------- */
+const onboardEl = $('#onboard');
+function openOnboard(){ onboardEl.hidden = false; }
+function closeOnboard(){
+  onboardEl.hidden = true;
+  if (!state.onboarded){ state.onboarded = true; save(); }
+}
+$('#onboardX').addEventListener('click', closeOnboard);
+$('#onboardGo').addEventListener('click', closeOnboard);
+onboardEl.addEventListener('click', e => { if (e.target === onboardEl) closeOnboard(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !onboardEl.hidden) closeOnboard(); });
+$('#btnHelp').addEventListener('click', openOnboard);
+
+/* ---------- boot ---------- */
+function renderAll(){ renderSidebar(); renderWheel(); renderStrip(); renderDetail(); }
+renderAll();
+if (!state.onboarded) openOnboard();
+</script>
+</body>
+</html>
