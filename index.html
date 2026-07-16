@@ -180,8 +180,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* first-visit spotlight: dim everything, highlight the starting cell */
 body.spotlight::after{content:'';position:fixed;inset:0;background:rgba(15,12,8,.55);z-index:30;pointer-events:none}
 body.spotlight .center{position:relative;z-index:35}
+body.spotlight .m-wheel-wrap,body.spotlight .m-tabs{position:relative;z-index:35}
 @keyframes cellPulse{0%,100%{opacity:1}50%{opacity:.3}}
-.cell.pulse{animation:cellPulse 1.1s ease-in-out infinite}
+.cell.pulse,.m-cell.pulse{animation:cellPulse 1.1s ease-in-out infinite}
 .spot-tip{position:absolute;z-index:40;background:var(--text);color:var(--bg);padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;max-width:250px;line-height:1.4;transform:translate(-50%,-116%);box-shadow:0 8px 30px rgba(0,0,0,.35);pointer-events:none}
 .spot-tip span{display:block;font-weight:400;font-size:11.5px;margin-top:3px;opacity:.85}
 .spot-tip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:var(--text)}
@@ -202,7 +203,7 @@ body.spotlight .center{position:relative;z-index:35}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;transition:transform .3s;z-index:99}
 .toast.show{transform:translateX(-50%) translateY(0)}
 
-/* ============ responsive ============ */
+/* ============ responsive (tablet: stack the 3-col desktop grid) ============ */
 @media(max-width:1020px){
   .app{grid-template-columns:1fr;height:auto}
   .sidebar,.center,.detail{overflow:visible}
@@ -210,6 +211,50 @@ body.spotlight .center{position:relative;z-index:35}
   body{overflow-y:auto}
   .side-note{margin-top:16px}
 }
+
+/* ============ mobile shell (phones): dedicated layout, desktop untouched above 640px ============ */
+#mobileApp{display:none}
+@media(max-width:640px){
+  .app{display:none}
+  #mobileApp{display:block}
+  body{overflow-y:auto}
+}
+.m-topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:9px;padding:14px 14px 8px;background:var(--bg)}
+.m-brand-mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#0891b2);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0}
+.m-brand b{font-size:14px;display:block;line-height:1.15}
+.m-brand small{font-size:10px;color:var(--faint);font-weight:500}
+.m-more{margin-left:auto;width:34px;height:34px;border-radius:9px;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);flex-shrink:0;font-size:16px}
+.m-more:active{background:var(--surface2)}
+.m-menu{position:absolute;top:52px;right:14px;z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;display:none;min-width:172px}
+.m-menu.open{display:block}
+.m-menu button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px 11px;border-radius:8px;font-size:13px;font-weight:600}
+.m-menu button:active{background:var(--surface2)}
+.m-hero{margin:0 14px 12px;padding:13px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.m-hero .roman{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.m-hero .okc{font-size:10.5px;color:var(--muted);margin-top:2px}
+.m-hero .role{margin-left:auto;text-align:right}
+.m-hero .role .rn{font-size:11px;font-weight:700;color:var(--accent-text)}
+.m-hero .role .rp{font-size:9.5px;color:var(--faint)}
+.m-tabs{display:flex;gap:6px;margin:0 14px 14px;background:var(--surface2);border-radius:11px;padding:3px;position:sticky;top:66px;z-index:19}
+.m-tab{flex:1;text-align:center;padding:9px 4px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.m-tab.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.m-view{display:none;padding:0 14px 28px}
+.m-view.active{display:block}
+.m-wheel-cap{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.m-wheel-wrap{display:flex;justify-content:center;margin-bottom:14px;position:relative}
+.m-wheel-wrap svg{width:272px;height:272px;max-width:100%}
+.m-cell{cursor:pointer}
+.m-cell.sel{stroke:var(--text);stroke-width:1.6}
+.m-hub-roman{font-size:26px;font-weight:800;fill:var(--text)}
+.m-hub-label{font-size:8px;font-weight:700;letter-spacing:1px;fill:var(--faint)}
+.chip-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.pchip{flex-shrink:0;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;border:1.5px solid var(--border);background:var(--surface);font-size:11.5px;font-weight:700;white-space:nowrap}
+.pchip .dot{width:8px;height:8px;border-radius:3px;background:var(--c)}
+.pchip.sel{border-color:var(--c);background:color-mix(in srgb, var(--c) 14%, var(--surface))}
+.pchip .ct{color:var(--faint);font-weight:700;font-size:10px}
+#mLvStrip.lv-strip-target .lv-seg,#mLvStrip .lv-seg{flex:0 0 auto;min-width:126px}
+.m-summary{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -229,7 +274,7 @@ body.spotlight .center{position:relative;z-index:35}
     <button class="icon-btn danger" id="btnReset">Reset</button>
   </div>
 
-  <aside class="panel sidebar" id="sidebar"></aside>
+  <aside class="panel sidebar sidebar-target" id="sidebar"></aside>
 
   <main class="panel center">
     <div class="center-head">
@@ -237,12 +282,43 @@ body.spotlight .center{position:relative;z-index:35}
       <span>Mulai dari lingkaran terdalam dan melebar ke luar hingga GM (VII), lalu lanjutkan ke kelompok fungsi kompetensi lainnya<br>✓ = kompetensi yang sudah lengkap</span>
     </div>
     <div class="wheel-wrap" id="wheelWrap"></div>
-    <div class="lv-strip" id="lvStrip"></div>
-    <div class="meta-sec" id="metaSection"></div>
+    <div class="lv-strip lv-strip-target" id="lvStrip"></div>
+    <div class="meta-sec meta-target" id="metaSection"></div>
   </main>
 
-  <section class="panel detail" id="detail"></section>
+  <section class="panel detail detail-target" id="detail"></section>
 
+</div>
+
+<div id="mobileApp">
+  <div class="m-topbar">
+    <div class="m-brand-mark">J</div>
+    <div class="m-brand"><b>JenjangHR</b><small>Karier HR Indonesia</small></div>
+    <button class="m-more" id="mMoreBtn" aria-label="Menu lainnya">⋯</button>
+    <div class="m-menu" id="mMoreMenu">
+      <button data-relay="btnHelp">? Panduan</button>
+      <button data-relay="btnImage">📷 Gambar</button>
+      <button data-relay="btnExport">⬇ Ekspor</button>
+      <button data-relay="btnImport">⬆ Impor</button>
+      <button data-relay="btnReset" style="color:#dc2626">↺ Reset</button>
+    </div>
+  </div>
+  <div class="m-hero" id="mHero"></div>
+  <div class="m-tabs">
+    <button class="m-tab" data-tab="peta">Peta Kompetensi</button>
+    <button class="m-tab" data-tab="ringkasan">Ringkasan &amp; Peran</button>
+  </div>
+  <div class="m-view" id="mViewPeta">
+    <p class="m-wheel-cap">Mulai dari lingkaran terdalam, lalu geser chip di bawah untuk pindah kelompok &amp; jenjang.</p>
+    <div class="m-wheel-wrap" id="mWheelWrap"></div>
+    <div class="chip-row" id="mPillarChips"></div>
+    <div class="chip-row lv-strip-target" id="mLvStrip"></div>
+    <div class="detail-target" id="mDetail"></div>
+  </div>
+  <div class="m-view" id="mViewRingkasan">
+    <div class="sidebar-target m-summary" id="mSidebarEquiv"></div>
+    <div class="meta-sec meta-target" id="mMetaSection"></div>
+  </div>
 </div>
 
 <div class="modal-overlay" id="onboard" hidden>
@@ -359,18 +435,18 @@ const metaOf = {}; META.forEach(m => metaOf[m.id] = m);
 const ROLES = [
   {name:'Staf Administrasi HR / People Ops', lv:'III', units:['056','057','058','059','060','061'], meta:['m6','m3']},
   {name:'Recruiter / Talent Acquisition', lv:'III–V', units:['010','017','018','019','020','021'], meta:['m3','m5','m1']},
-  {name:'Payroll & Benefits Specialist', lv:'III–IV', units:['024','057','058'], meta:['m2','m5']},
-  {name:'HR Generalist', lv:'III–IV', units:['010','013','017','026','031','042','057','058'], meta:['m1','m6']},
-  {name:'HRIS / People Analytics', lv:'III–V', units:['055','056','060'], meta:['m2','m3','m5']},
+  {name:'Payroll & Benefits Specialist', lv:'III–IV', units:['057','058'], meta:['m2','m5']},
+  {name:'HR Generalist', lv:'III–IV', units:['010','013','017','021','026','031','042','047','051'], meta:['m1','m4','m6']},
+  {name:'HRIS / People Analytics', lv:'III–V', units:['026','056','060'], meta:['m2','m3','m5']},
   {name:'Comp & Ben / Remunerasi Specialist', lv:'IV–VI', units:['022','023','024','025'], meta:['m2','m1']},
   {name:'Learning & Development (L&D)', lv:'IV–VI', units:['031','032','033','034'], meta:['m6','m3','m4']},
   {name:'Performance Management Specialist', lv:'IV–VI', units:['026','027','028','029','030'], meta:['m2','m1']},
   {name:'People Experience / Engagement', lv:'IV–V', units:['044','047','051','052'], meta:['m4','m2','m6']},
   {name:'Industrial / Employee Relations', lv:'IV–VI', units:['042','043','045','046','047','048','049','050','053','054'], meta:['m5','m1']},
   {name:'HR Business Partner (HRBP)', lv:'IV–VI', units:['012','026','027','029','030','031','037','039','044','047','051'], meta:['m1','m2','m6']},
-  {name:'Talent Management / People Development', lv:'V–VI', units:['035','036','037','038','039','040','041'], meta:['m2','m6']},
+  {name:'Talent Management / People Development', lv:'V–VI', units:['035','036','037','038','039','040'], meta:['m2','m6']},
   {name:'Organization Development (OD)', lv:'V–VII', units:['004','005','006','007','008','009','015','016'], meta:['m1','m6']},
-  {name:'HR Manager / Head of HR', lv:'VI', units:['001','010','011','012','013','022','026','031','043'], meta:['m1','m5','m6']},
+  {name:'HR Manager / Head of HR', lv:'VI', units:['001','010','011','012','013','015','016','022','026','031','043'], meta:['m1','m5','m6']},
   {name:'HR Director / CHRO', lv:'VII', units:['001','002','003','004','005','006','007','009','044'], meta:['m1','m3','m5']},
 ];
 function roleMetaScore(r){
@@ -443,7 +519,7 @@ function renderSidebar(){
       <div class="bar"><i style="width:${p.units.length?100*done/p.units.length:0}%"></i></div>
     </button>`;
   }).join('');
-  $('#sidebar').innerHTML = `
+  const sidebarHtml = `
     <div class="side-h">Estimasi jenjang Anda</div>
     <div class="big-status">
       <div class="roman">${best ? 'Jenjang ' + best.roman : '—'}</div>
@@ -472,8 +548,9 @@ function renderSidebar(){
     <div class="side-h">Kelompok fungsi</div>
     ${cats}
     <div class="side-note">Alat bantu refleksi karier HR, dibuat oleh Agoes Santosa. Ini bukan pengganti asesmen resmi BNSP.<br>Sumber: SKKNI 149/2020 &amp; Kepmenaker 297/2020. Terinspirasi <a href="https://www.pyn.ai/grow/">Pyn Grow</a>.</div>`;
+  document.querySelectorAll('.sidebar-target').forEach(el => el.innerHTML = sidebarHtml);
   document.querySelectorAll('.cat').forEach(c => c.addEventListener('click', () => {
-    state.pillar = +c.dataset.p; save(); renderSidebar(); renderWheel(); renderDetail();
+    state.pillar = +c.dataset.p; save(); renderAll();
   }));
 }
 
@@ -567,13 +644,14 @@ function renderWheel(){
 
 /* ---------- level strip ---------- */
 function renderStrip(){
-  $('#lvStrip').innerHTML = DATA.levels.map(L => {
+  const stripHtml = DATA.levels.map(L => {
     const s = levelStats(L);
     return `<button class="lv-seg ${L.id===state.activeLevel?'target':''} ${s.satisfied?'full':''}" data-l="${L.id}">
       <div class="t"><span>${L.roman} · ${{3:'Staf',4:'Supervisor',5:'Kabag',6:'Manajer',7:'GM'}[L.id]}</span><small>${s.satisfied?'✓':s.pct+'%'}</small></div>
       <div class="bar"><i style="width:${s.pct}%"></i></div>
     </button>`;
   }).join('');
+  document.querySelectorAll('.lv-strip-target').forEach(el => el.innerHTML = stripHtml);
   document.querySelectorAll('.lv-seg').forEach(b => b.addEventListener('click', () => {
     state.activeLevel = +b.dataset.l; save(); renderAll();
   }));
@@ -600,7 +678,7 @@ function unitCard(n){
       <div><div class="e-title">${esc(e.title)}</div>
       <ul>${e.kuk.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
     </label></div>`).join('');
-  return `<div class="unit ${done?'complete':''} ${state.openUnit===n?'open':''}" id="unit-${n}">
+  return `<div class="unit ${done?'complete':''} ${state.openUnit===n?'open':''}" data-unit-id="${n}">
     <button class="unit-head" data-toggle="${n}">
       <div class="u-check">✓</div>
       <div class="u-body">
@@ -633,13 +711,14 @@ function renderDetail(){
   } else {
     body = units.map(unitCard).join('');
   }
-  $('#detail').innerHTML = `
+  const detailHtml = `
     <div class="detail-head" style="--cat-c:${p.color}">
       <span class="cat-chip"><span class="dot"></span>Kelompok fungsi · Jenjang ${target.roman}</span>
       <h3>${p.name}</h3>
       <div class="sub">${units.length ? `${done}/${units.length} unit terpenuhi pada jenjang ini · klik unit untuk mencentang elemennya` : 'Tidak ada unit pada jenjang yang dipilih'}</div>
     </div>
     <div class="detail-body">${body}</div>`;
+  document.querySelectorAll('.detail-target').forEach(el => el.innerHTML = detailHtml);
   document.querySelectorAll('.jump').forEach(b => b.addEventListener('click', () => {
     state.activeLevel = +b.dataset.l; save(); renderAll();
   }));
@@ -652,20 +731,21 @@ function renderDetail(){
     const key = elemKey(cb.dataset.u, +cb.dataset.i);
     if (cb.checked) state.checked[key] = true; else delete state.checked[key];
     save();
-    // update chrome without full re-render (keep scroll)
+    // update chrome without full re-render (keep scroll) — patch every copy (desktop + mobile share state)
     const n = cb.dataset.u;
-    const el = document.getElementById('unit-'+n);
-    if (el){
+    document.querySelectorAll(`[data-unit-id="${n}"]`).forEach(el => {
       const [d,t] = unitProgress(n);
       el.classList.toggle('complete', unitDone(n));
       el.querySelector('.u-meta').textContent = `${d}/${t}`;
-    }
-    const sub = document.querySelector('.detail-head .sub');
-    if (sub && units.length){
+    });
+    if (units.length){
       const dNow = units.filter(unitDone).length;
-      sub.textContent = `${dNow}/${units.length} unit terpenuhi pada jenjang ini · klik unit untuk mencentang elemennya`;
+      document.querySelectorAll('.detail-head .sub').forEach(sub => {
+        sub.textContent = `${dNow}/${units.length} unit terpenuhi pada jenjang ini · klik unit untuk mencentang elemennya`;
+      });
     }
     renderSidebar(); renderWheel(); renderStrip();
+    renderMobileHero(); renderMobileWheel(); renderMobileChips();
   }));
 }
 
@@ -679,7 +759,7 @@ function renderMeta(){
   const rows = META.map(m => {
     const [d,t] = metaProgress(m);
     const full = d === t;
-    return `<div class="meta-item ${full ? 'complete' : ''} ${state.openMeta === m.id ? 'open' : ''}" id="meta-${m.id}">
+    return `<div class="meta-item ${full ? 'complete' : ''} ${state.openMeta === m.id ? 'open' : ''}" data-meta-id="${m.id}">
       <button class="meta-head" data-mtoggle="${m.id}">
         <div class="m-check">✓</div>
         <div class="m-body"><div class="m-title">${m.name}</div></div>
@@ -697,9 +777,8 @@ function renderMeta(){
       </div>
     </div>`;
   }).join('');
-  $('#metaSection').className = 'meta-sec' + (state.metaOpen ? ' open' : '');
-  $('#metaSection').innerHTML = `
-    <button class="meta-top" id="metaToggle">
+  const metaHtml = `
+    <button class="meta-top" data-mtoggle-sec="1">
       <div>
         <div class="meta-title">Kompetensi Pelengkap <span class="meta-badge">di luar SKKNI</span></div>
         <div class="meta-sub">Enam kompetensi modern yang tidak (atau belum) tercakup standar — pelengkap, bukan bagian dari asesmen jenjang BNSP di atas.</div>
@@ -710,10 +789,14 @@ function renderMeta(){
       </div>
     </button>
     <div class="meta-body">${rows}</div>`;
-  $('#metaToggle').addEventListener('click', () => {
-    state.metaOpen = !state.metaOpen; save();
-    $('#metaSection').classList.toggle('open', state.metaOpen);
+  document.querySelectorAll('.meta-target').forEach(el => {
+    el.className = 'meta-target meta-sec' + (state.metaOpen ? ' open' : '');
+    el.innerHTML = metaHtml;
   });
+  document.querySelectorAll('[data-mtoggle-sec]').forEach(b => b.addEventListener('click', () => {
+    state.metaOpen = !state.metaOpen; save();
+    document.querySelectorAll('.meta-target').forEach(el => el.classList.toggle('open', state.metaOpen));
+  }));
   document.querySelectorAll('[data-mtoggle]').forEach(b => b.addEventListener('click', () => {
     const id = b.dataset.mtoggle;
     state.openMeta = state.openMeta === id ? null : id;
@@ -724,12 +807,13 @@ function renderMeta(){
     if (cb.checked) state.metaChecked[key] = true; else delete state.metaChecked[key];
     save();
     const m = metaOf[cb.dataset.m];
-    const el = document.getElementById('meta-' + m.id);
     const [d,t] = metaProgress(m);
-    el.classList.toggle('complete', d === t);
-    el.querySelector('.m-prog').textContent = `${d}/${t}`;
+    document.querySelectorAll(`[data-meta-id="${m.id}"]`).forEach(el => {
+      el.classList.toggle('complete', d === t);
+      el.querySelector('.m-prog').textContent = `${d}/${t}`;
+    });
     const doneAll = META.reduce((s,mm) => s + metaProgress(mm)[0], 0);
-    document.querySelector('.meta-count').textContent = `${doneAll}/${total} perilaku`;
+    document.querySelectorAll('.meta-count').forEach(el => el.textContent = `${doneAll}/${total} perilaku`);
     renderSidebar(); // refresh role cards' pelengkap readiness
   }));
 }
@@ -872,20 +956,26 @@ $('#btnReset').addEventListener('click', () => {
 
 /* ---------- first-visit spotlight ---------- */
 function showSpotlight(){
-  const wrap = $('#wheelWrap'), svg = wrap.querySelector('svg');
-  const cell = svg && svg.querySelector('.cell[data-p="8"][data-l="3"]');
+  const mobile = isMobileView();
+  const wrap = mobile ? $('#mWheelWrap') : $('#wheelWrap');
+  const svg = wrap && wrap.querySelector('svg');
+  const cellSel = mobile ? '.m-cell[data-p="8"][data-l="3"]' : '.cell[data-p="8"][data-l="3"]';
+  const cell = svg && svg.querySelector(cellSel);
   if (!cell) return;
+  if (mobile) setMobileTab('peta');
   cell.classList.add('pulse');
   document.body.classList.add('spotlight');
   wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
   // centroid of the target cell (pilar 8 = Administrasi & SI SDM, ring III) in wrap coords
-  const spine = 26, wedge = (360 - spine) / DATA.pillars.length;
-  const a = spine/2 + 8*wedge + wedge/2, r = 74 + 13;
+  const size = mobile ? 272 : 484, center = size/2;
+  const spine = mobile ? 0 : 26, wedge = (360 - spine) / DATA.pillars.length;
+  const r0 = mobile ? 46 : 74, ringW = mobile ? 16 : 26;
+  const a = spine/2 + 8*wedge + wedge/2, r = r0 + ringW/2;
   const th = (a - 90) * Math.PI / 180;
   const sr = svg.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
-  const scale = sr.width / 484;
-  const px = sr.left - wr.left + (242 + r*Math.cos(th)) * scale;
-  const py = sr.top - wr.top + (242 + r*Math.sin(th)) * scale;
+  const scale = sr.width / size;
+  const px = sr.left - wr.left + (center + r*Math.cos(th)) * scale;
+  const py = sr.top - wr.top + (center + r*Math.sin(th)) * scale;
   const tip = document.createElement('div');
   tip.className = 'spot-tip';
   tip.style.left = px + 'px'; tip.style.top = py + 'px';
@@ -895,7 +985,7 @@ function showSpotlight(){
     document.addEventListener('click', () => {
       document.body.classList.remove('spotlight');
       const t = document.querySelector('.spot-tip'); if (t) t.remove();
-      const c = document.querySelector('.cell.pulse'); if (c) c.classList.remove('pulse');
+      document.querySelectorAll('.cell.pulse,.m-cell.pulse').forEach(c => c.classList.remove('pulse'));
     }, { once: true, capture: true });
   }, 150);
 }
@@ -916,8 +1006,81 @@ onboardEl.addEventListener('click', e => { if (e.target === onboardEl) closeOnbo
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !onboardEl.hidden) closeOnboard(); });
 $('#btnHelp').addEventListener('click', openOnboard);
 
+/* ---------- mobile shell ---------- */
+const isMobileView = () => window.matchMedia('(max-width:640px)').matches;
+
+function renderMobileHero(){
+  const best = estimate();
+  const rm = roleMatches();
+  const top = rm[0];
+  document.getElementById('mHero').innerHTML = `
+    <div><div class="roman">${best ? best.roman : '—'}</div><div class="okc">${best ? best.okupasi : 'Belum ada jenjang'}</div></div>
+    ${top ? `<div class="role"><div class="rn">${esc(top.name)}</div><div class="rp">${Math.round(top.score*100)}% cocok</div></div>` : ''}`;
+}
+
+function renderMobileWheel(){
+  const size = 272, cx = 136, cy = 136, r0 = 46, ringW = 16, gap = 2, wedge = 360 / DATA.pillars.length;
+  let cells = '';
+  DATA.pillars.forEach(p => {
+    const a0 = p.idx*wedge + gap/2, a1 = (p.idx+1)*wedge - gap/2;
+    DATA.levels.forEach((L, li) => {
+      const rIn = r0 + li*(ringW+1.5), rOut = rIn + ringW;
+      const units = cellUnits[p.idx + ':' + L.id];
+      let fill, extra = '', cls = 'm-cell';
+      if (!units.length){ fill = 'none'; extra = ` stroke="${hexA(p.color,.22)}" stroke-dasharray="2 2.5" stroke-width="1"`; }
+      else {
+        const done = units.filter(unitDone).length;
+        fill = hexA(p.color, 0.14 + 0.86*(done/units.length));
+        if (p.idx === state.pillar) cls += ' sel';
+      }
+      cells += `<path class="${cls}" d="${arcPath(cx,cy,rOut,rIn,a0,a1)}" fill="${fill}"${extra} data-p="${p.idx}" data-l="${L.id}"></path>`;
+    });
+  });
+  const best = estimate();
+  const hub = best
+    ? `<text class="m-hub-label" x="${cx}" y="${cy-13}" text-anchor="middle">SAAT INI</text><text class="m-hub-roman" x="${cx}" y="${cy+13}" text-anchor="middle">${best.roman}</text>`
+    : `<text class="m-hub-label" x="${cx}" y="${cy-4}" text-anchor="middle">MULAI</text>`;
+  document.getElementById('mWheelWrap').innerHTML = `<svg viewBox="0 0 ${size} ${size}">${cells}${hub}</svg>`;
+  document.querySelectorAll('#mWheelWrap .m-cell').forEach(c => c.addEventListener('click', () => {
+    state.pillar = +c.dataset.p; state.activeLevel = +c.dataset.l; save(); renderAll();
+  }));
+}
+
+function renderMobileChips(){
+  document.getElementById('mPillarChips').innerHTML = DATA.pillars.map(p => {
+    const units = cellUnits[p.idx + ':' + state.activeLevel];
+    const done = units.filter(unitDone).length;
+    return `<button class="pchip ${p.idx===state.pillar?'sel':''}" style="--c:${p.color}" data-p="${p.idx}">
+      <span class="dot"></span>${p.short}<span class="ct">${units.length ? done+'/'+units.length : '–'}</span></button>`;
+  }).join('');
+  document.querySelectorAll('#mPillarChips .pchip').forEach(c => c.addEventListener('click', () => {
+    state.pillar = +c.dataset.p; save(); renderAll();
+  }));
+}
+
+function setMobileTab(tab){
+  state.mobileTab = tab; save();
+  document.querySelectorAll('.m-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.getElementById('mViewPeta').classList.toggle('active', tab === 'peta');
+  document.getElementById('mViewRingkasan').classList.toggle('active', tab === 'ringkasan');
+}
+document.querySelectorAll('.m-tab').forEach(t => t.addEventListener('click', () => setMobileTab(t.dataset.tab)));
+setMobileTab(state.mobileTab || 'peta');
+
+document.getElementById('mMoreBtn').addEventListener('click', e => {
+  e.stopPropagation(); document.getElementById('mMoreMenu').classList.toggle('open');
+});
+document.addEventListener('click', () => document.getElementById('mMoreMenu').classList.remove('open'));
+document.querySelectorAll('[data-relay]').forEach(b => b.addEventListener('click', () => {
+  document.getElementById('mMoreMenu').classList.remove('open');
+  document.getElementById(b.dataset.relay).click();
+}));
+
 /* ---------- boot ---------- */
-function renderAll(){ renderSidebar(); renderWheel(); renderStrip(); renderDetail(); renderMeta(); }
+function renderAll(){
+  renderSidebar(); renderWheel(); renderStrip(); renderDetail(); renderMeta();
+  renderMobileHero(); renderMobileWheel(); renderMobileChips();
+}
 renderAll();
 if (!state.onboarded) openOnboard();
 </script>
