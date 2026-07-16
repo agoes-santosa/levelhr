@@ -81,7 +81,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .center{padding:18px;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
 .center-head h2{font-size:17px;letter-spacing:-.2px;white-space:nowrap}
 .center-head span{display:block;font-size:12px;color:var(--faint);margin-top:2px}
-.wheel-wrap{flex:1;display:grid;place-items:center;min-height:300px;position:relative}
+.wheel-wrap{flex:1;display:grid;place-items:center;min-height:495px;position:relative}
 .wheel-wrap svg{width:min(100%,484px);height:auto;display:block}
 .cat-label{font-size:10px;font-weight:700;cursor:pointer;opacity:.75;transition:opacity .15s}
 .cat-label:hover,.cat-label.sel{opacity:1;font-weight:800}
@@ -142,6 +142,36 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .elem ul li{font-size:11.5px;color:var(--muted);padding:2px 0 2px 13px;position:relative}
 .elem ul li::before{content:"–";position:absolute;left:0;color:var(--faint)}
 
+/* kompetensi pelengkap — visually separate from the SKKNI wheel */
+.meta-sec{margin-top:16px;border:1.5px dashed var(--amber);border-radius:14px;padding:4px 14px;background:color-mix(in srgb, var(--amber-soft) 30%, transparent);flex-shrink:0}
+.meta-top{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:9px 0;text-align:left}
+.meta-right{display:flex;align-items:center;gap:9px;flex-shrink:0;color:var(--faint)}
+.meta-sec.open .meta-right .u-chev{transform:rotate(180deg)}
+.meta-body{display:none;padding-bottom:8px}
+.meta-sec.open .meta-body{display:block}
+.meta-title{font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.meta-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;background:var(--amber-soft);color:var(--amber);border-radius:99px;padding:2.5px 9px;margin-left:6px;vertical-align:2px}
+.meta-sub{font-size:11.5px;color:var(--muted);margin-top:2px;max-width:520px}
+.meta-count{font-size:12px;font-weight:800;color:var(--amber);white-space:nowrap}
+.meta-item{border:1px solid var(--border);border-radius:11px;margin-bottom:8px;overflow:hidden;background:var(--surface)}
+.meta-item.complete{border-color:var(--amber)}
+.meta-head{display:flex;align-items:center;gap:11px;width:100%;padding:10px 13px;text-align:left}
+.meta-head:hover{background:var(--surface2)}
+.m-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;flex-shrink:0;font-size:11px;color:transparent}
+.meta-item.complete .m-check{background:var(--amber);border-color:var(--amber);color:#fff}
+.m-body{flex:1;min-width:0}
+.m-title{font-size:13px;font-weight:700}
+.m-prog{font-size:11px;color:var(--muted);white-space:nowrap}
+.meta-item.open .u-chev{transform:rotate(180deg)}
+.meta-detail{display:none;padding:2px 13px 13px;border-top:1px dashed var(--border)}
+.meta-item.open .meta-detail{display:block}
+.m-def{font-size:12.5px;color:var(--muted);padding:9px 0 2px;line-height:1.5}
+.meta-elem input{accent-color:var(--amber)}
+.m-note{font-size:11px;color:var(--faint);margin-top:9px;line-height:1.5}
+.m-note b{color:var(--muted)}
+.role .meta-line{font-size:10px;color:var(--amber);margin-top:4px;font-weight:600}
+.role .meta-bar{height:3px !important;margin-top:3px}
+.role .meta-bar i{background:var(--amber) !important}
 .empty-cell{padding:22px 12px;font-size:13px;color:var(--muted);line-height:1.55}
 .empty-cell .hint{margin-top:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--faint)}
 .lv-jump{display:flex;flex-direction:column;gap:6px;margin-top:8px}
@@ -184,6 +214,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     </div>
     <span class="src-badge">SKKNI 149/2020 · KKNI 297/2020 · BNSP</span>
     <button class="icon-btn" id="btnHelp">? Panduan</button>
+    <button class="icon-btn" id="btnImage">📷 Gambar</button>
     <button class="icon-btn" id="btnExport">⬇ Ekspor</button>
     <button class="icon-btn" id="btnImport">⬆ Impor</button>
     <input type="file" id="fileImport" accept=".json" hidden>
@@ -199,6 +230,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     </div>
     <div class="wheel-wrap" id="wheelWrap"></div>
     <div class="lv-strip" id="lvStrip"></div>
+    <div class="meta-sec" id="metaSection"></div>
   </main>
 
   <section class="panel detail" id="detail"></section>
@@ -225,6 +257,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <div class="ob-ic">📊</div>
       <div><b>Lihat posisi &amp; rekomendasi Anda</b>
       <span>Estimasi jenjang, progres tiap level, dan peran HR modern yang paling cocok (HRBP, L&amp;D, Talent Acquisition, dll.) muncul otomatis di panel kiri.</span></div>
+    </div>
+    <div class="ob-row">
+      <div class="ob-ic">🧩</div>
+      <div><b>Kompetensi Pelengkap — di luar SKKNI</b>
+      <span>Di bawah roda ada enam kompetensi modern (business acumen, AI, people analytics, dll.) yang belum tercakup standar — pelengkap untuk pasar kerja masa kini.</span></div>
     </div>
     <div class="ob-row">
       <div class="ob-ic">🔒</div>
@@ -263,24 +300,76 @@ DATA.pillars.forEach(p => DATA.levels.forEach(L => {
   cellUnits[p.idx + ':' + L.id] = L.allUnits.filter(n => pillarOfUnit[n] === p.idx);
 }));
 
-/* ---------- modern HR roles (mapped to SKKNI units) ---------- */
-const ROLES = [
-  {name:'Staf Administrasi HR / People Ops', lv:'III', units:['056','057','058','059','060','061']},
-  {name:'Recruiter / Talent Acquisition', lv:'III–V', units:['010','017','018','019','020','021']},
-  {name:'Payroll & Benefits Specialist', lv:'III–IV', units:['024','057','058']},
-  {name:'HR Generalist', lv:'III–IV', units:['010','013','017','026','031','042','057','058']},
-  {name:'HRIS / People Analytics', lv:'III–V', units:['055','056','060']},
-  {name:'Comp & Ben / Remunerasi Specialist', lv:'IV–VI', units:['022','023','024','025']},
-  {name:'Learning & Development (L&D)', lv:'IV–VI', units:['031','032','033','034']},
-  {name:'Performance Management Specialist', lv:'IV–VI', units:['026','027','028','029','030']},
-  {name:'People Experience / Engagement', lv:'IV–V', units:['044','047','051','052']},
-  {name:'Industrial / Employee Relations', lv:'IV–VI', units:['042','043','045','046','047','048','049','050','053','054']},
-  {name:'HR Business Partner (HRBP)', lv:'IV–VI', units:['012','026','027','029','030','031','037','039','044','047','051']},
-  {name:'Talent Management / People Development', lv:'V–VI', units:['035','036','037','038','039','040','041']},
-  {name:'Organization Development (OD)', lv:'V–VII', units:['004','005','006','007','008','009','015','016']},
-  {name:'HR Manager / Head of HR', lv:'VI', units:['001','010','011','012','013','022','026','031','043']},
-  {name:'HR Director / CHRO', lv:'VII', units:['001','002','003','004','005','006','007','009','044']},
+/* ---------- kompetensi pelengkap (di luar SKKNI) ---------- */
+const META = [
+  {id:'m1', name:'Kemitraan Bisnis & Business Acumen', short:'Business Acumen',
+   def:'Memahami model bisnis, keuangan, pelanggan, dan tekanan pasar organisasi, lalu menerjemahkannya menjadi prioritas SDM — sehingga HR duduk sebagai mitra pemimpin bisnis, bukan sekadar fungsi pendukung.',
+   beh:['Mampu membaca laporan keuangan dan KPI bisnis, serta mengaitkan program HR dengan dampak komersialnya.',
+        'Dipercaya pemimpin bisnis sebagai sparring partner dalam keputusan strategis (ekspansi, efisiensi, restrukturisasi).',
+        'Mampu menolak atau merevisi permintaan bisnis dengan argumen berbasis data dan risiko, bukan sekadar compliance.'],
+   skkni:'Mengoperasionalkan prasyarat "pemahaman bisnis" & "konsultansi" yang disebut KKNI di jenjang IV–VII; memperdalam unit 001 (Strategi & Kebijakan MSDM).',
+   src:'Dave Ulrich — HR Competency Study ("Strategic Positioner") · SHRM BASK ("Business Acumen", "Consultation") · CIPD Profession Map'},
+  {id:'m2', name:'People Analytics & Literasi Data', short:'People Analytics',
+   def:'Mengumpulkan, menganalisis, dan menceritakan data manusia (attrition, engagement, produktivitas, kompensasi) untuk mendukung keputusan berbasis bukti — dari metrik deskriptif hingga model prediktif.',
+   beh:['Mampu merumuskan pertanyaan bisnis menjadi hipotesis yang bisa dijawab dengan data HR.',
+        'Mampu membangun dan membaca dashboard people metrics, serta memahami keterbatasan datanya.',
+        'Mampu menyajikan temuan data sebagai narasi yang menggerakkan keputusan manajemen.'],
+   skkni:'Evolusi modern dari unit 055–056 (Sistem Informasi Pekerja) dan 060 (Data Anggaran SDM) — dari mengelola sistem menjadi menghasilkan insight.',
+   src:'AIHR — T-Shaped HR Professional ("Data Literacy") · Ulrich HRCS ("Mobilizes Information") · CIPD ("Evidence-based practice")'},
+  {id:'m3', name:'Kefasihan Digital & AI', short:'Digital & AI',
+   def:'Menilai, memilih, dan memanfaatkan teknologi HR termasuk AI generatif — otomasi proses HR, AI dalam rekrutmen dan L&D, serta membantu organisasi merancang ulang pekerjaan di era AI.',
+   beh:['Mampu menggunakan AI tools dalam pekerjaan HR sehari-hari (drafting, analisis, screening) secara kritis dan produktif.',
+        'Mampu mengevaluasi vendor/teknologi HR berdasarkan kebutuhan proses, bukan hype.',
+        'Mampu memfasilitasi diskusi organisasi tentang dampak AI terhadap struktur pekerjaan dan kebutuhan reskilling.'],
+   skkni:'Belum ada padanannya di SKKNI 2020 — celah nyata standar. Terhubung paling dekat ke unit 055 (Mengembangkan Sistem Informasi Pekerja).',
+   src:'WEF — Future of Jobs Report 2025 ("AI & big data") · AIHR ("Digital Agility") · Josh Bersin — riset AI dalam HR'},
+  {id:'m4', name:'Desain Pengalaman Karyawan (EX Design)', short:'EX Design',
+   def:'Merancang perjalanan karyawan dari kandidat hingga alumni dengan pendekatan design thinking — journey mapping, persona, dan "moments that matter" — memperlakukan pengalaman kerja sebagai produk yang terus di-iterasi.',
+   beh:['Mampu memetakan employee journey dan mengidentifikasi titik gesekan yang paling memengaruhi retensi.',
+        'Mampu melakukan riset pengguna sederhana (wawancara, survei pulsa) dan mengubahnya menjadi perbaikan proses.',
+        'Mampu merancang program HR dari sudut pandang karyawan, bukan dari sudut pandang administrasi.'],
+   skkni:'Membingkai ulang unit 021 (Orientasi Kerja), 044 (Komunikasi Organisasi), 047 (Keluhan Pekerja), 051–052 (Kepuasan, Keterlekatan, Work-Life) menjadi satu disiplin desain yang utuh.',
+   src:'CIPD Profession Map ("Employee Experience") · Jacob Morgan — The Employee Experience Advantage · riset EX McKinsey/Deloitte'},
+  {id:'m5', name:'Etika, Privasi Data & Tata Kelola AI', short:'Etika & Privasi',
+   def:'Menjaga agar praktik HR — terutama yang berbasis data dan AI — adil, transparan, dan patuh hukum: pelindungan data pribadi karyawan, bias algoritmik dalam rekrutmen, serta transparansi keputusan berbantuan mesin.',
+   beh:['Memahami kewajiban organisasi terhadap data karyawan berdasarkan UU No. 27/2022 tentang Pelindungan Data Pribadi (PDP).',
+        'Mampu mengaudit proses rekrutmen/penilaian berbantuan AI untuk potensi bias dan diskriminasi.',
+        'Mampu menjadi "suara etika" saat efisiensi teknologi berbenturan dengan keadilan bagi pekerja.'],
+   skkni:'Belum tercakup — dan berkait hukum Indonesia yang lebih baru dari SKKNI 2020 (UU PDP 2022): lapisan ini melengkapi, bukan menyaingi standar.',
+   src:'UU No. 27/2022 (PDP) · SHRM BASK ("Ethical Practice") · CIPD ("Principles-led") · EU AI Act (rekrutmen sebagai high-risk AI)'},
+  {id:'m6', name:'Kelincahan Belajar & Adaptabilitas', short:'Learning Agility',
+   def:'Kemampuan mempelajari hal baru dengan cepat, melepas cara lama yang tidak lagi relevan, dan tetap efektif di tengah ambiguitas — meta-kompetensi yang menentukan seberapa cepat kompetensi lain bisa dikuasai.',
+   beh:['Secara rutin mempelajari perkembangan baru di luar zona nyaman fungsinya (teknologi, regulasi, tren kerja).',
+        'Mampu mengubah pendekatan di tengah jalan ketika bukti menunjukkan cara lama tidak bekerja.',
+        'Membangun kebiasaan refleksi dan meminta umpan balik sebagai alat tumbuh.'],
+   skkni:'Sejiwa dengan filosofi jenjang KKNI itu sendiri (naik jenjang = belajar terus), namun tidak pernah diases sebagai kompetensi.',
+   src:'WEF — Future of Jobs Report 2025 ("curiosity & lifelong learning") · Korn Ferry — riset Learning Agility'},
 ];
+const metaOf = {}; META.forEach(m => metaOf[m.id] = m);
+
+/* ---------- modern HR roles (mapped to SKKNI units + kompetensi pelengkap) ---------- */
+const ROLES = [
+  {name:'Staf Administrasi HR / People Ops', lv:'III', units:['056','057','058','059','060','061'], meta:['m6','m3']},
+  {name:'Recruiter / Talent Acquisition', lv:'III–V', units:['010','017','018','019','020','021'], meta:['m3','m5','m1']},
+  {name:'Payroll & Benefits Specialist', lv:'III–IV', units:['024','057','058'], meta:['m2','m5']},
+  {name:'HR Generalist', lv:'III–IV', units:['010','013','017','026','031','042','057','058'], meta:['m1','m6']},
+  {name:'HRIS / People Analytics', lv:'III–V', units:['055','056','060'], meta:['m2','m3','m5']},
+  {name:'Comp & Ben / Remunerasi Specialist', lv:'IV–VI', units:['022','023','024','025'], meta:['m2','m1']},
+  {name:'Learning & Development (L&D)', lv:'IV–VI', units:['031','032','033','034'], meta:['m6','m3','m4']},
+  {name:'Performance Management Specialist', lv:'IV–VI', units:['026','027','028','029','030'], meta:['m2','m1']},
+  {name:'People Experience / Engagement', lv:'IV–V', units:['044','047','051','052'], meta:['m4','m2','m6']},
+  {name:'Industrial / Employee Relations', lv:'IV–VI', units:['042','043','045','046','047','048','049','050','053','054'], meta:['m5','m1']},
+  {name:'HR Business Partner (HRBP)', lv:'IV–VI', units:['012','026','027','029','030','031','037','039','044','047','051'], meta:['m1','m2','m6']},
+  {name:'Talent Management / People Development', lv:'V–VI', units:['035','036','037','038','039','040','041'], meta:['m2','m6']},
+  {name:'Organization Development (OD)', lv:'V–VII', units:['004','005','006','007','008','009','015','016'], meta:['m1','m6']},
+  {name:'HR Manager / Head of HR', lv:'VI', units:['001','010','011','012','013','022','026','031','043'], meta:['m1','m5','m6']},
+  {name:'HR Director / CHRO', lv:'VII', units:['001','002','003','004','005','006','007','009','044'], meta:['m1','m3','m5']},
+];
+function roleMetaScore(r){
+  let d = 0, t = 0;
+  r.meta.forEach(id => { const [dd,tt] = metaProgress(metaOf[id]); d += dd; t += tt; });
+  return t ? d/t : 0;
+}
 function roleMatches(){
   return ROLES.map(r => {
     const done = r.units.filter(unitDone).length;
@@ -290,12 +379,13 @@ function roleMatches(){
 
 /* ---------- state ---------- */
 const STORE_KEY = 'jenjanghr-v1';
-let state = { checked: {}, activeLevel: 3, pillar: 0 };
+let state = { checked: {}, metaChecked: {}, activeLevel: 3, pillar: 0 };
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY));
   if (saved && saved.checked) state = Object.assign(state, saved);
 } catch(e){}
 if (state.pillar == null) state.pillar = 0;
+if (!state.metaChecked) state.metaChecked = {};
 function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
 
 /* ---------- helpers ---------- */
@@ -359,6 +449,11 @@ function renderSidebar(){
         <div class="row"><span class="nm">${r.name}</span><span class="ct">${Math.round(r.score*100)}%</span></div>
         <div class="sub">Jenjang ${r.lv} · ${r.done}/${r.units.length} unit</div>
         <div class="bar"><i style="width:${100*r.score}%"></i></div>
+        <div class="meta-line">Pelengkap ${Math.round(roleMetaScore(r)*100)}%: ${r.meta.map(id => {
+          const [d,t] = metaProgress(metaOf[id]);
+          return metaOf[id].short + (d === t ? ' ✓' : '');
+        }).join(' · ')}</div>
+        <div class="bar meta-bar"><i style="width:${100*roleMetaScore(r)}%"></i></div>
       </div>`).join('');
     })()}
     <div class="side-h">Ringkasan</div>
@@ -368,7 +463,7 @@ function renderSidebar(){
     <div class="kv"><span class="k">Unit pilihan target</span><span class="v">${ts.pilihanDone}/min. ${ts.pilihanNeed}</span></div>
     <div class="side-h">Kelompok fungsi</div>
     ${cats}
-    <div class="side-note">Alat bantu refleksi karier — bukan asesmen resmi BNSP. Data tersimpan lokal di browser Anda.<br>Sumber: SKKNI 149/2020 &amp; Kepmenaker 297/2020. Terinspirasi <a href="https://www.pyn.ai/grow/">Pyn Grow</a>.</div>`;
+    <div class="side-note">Alat bantu refleksi karier HR, dibuat oleh Agoes Santosa. Ini bukan pengganti asesmen resmi BNSP.<br>Sumber: SKKNI 149/2020 &amp; Kepmenaker 297/2020. Terinspirasi <a href="https://www.pyn.ai/grow/">Pyn Grow</a>.</div>`;
   document.querySelectorAll('.cat').forEach(c => c.addEventListener('click', () => {
     state.pillar = +c.dataset.p; save(); renderSidebar(); renderWheel(); renderDetail();
   }));
@@ -566,9 +661,182 @@ function renderDetail(){
   }));
 }
 
+/* ---------- kompetensi pelengkap section ---------- */
+function metaProgress(m){
+  return [m.beh.filter((_,i) => state.metaChecked[m.id + ':' + i]).length, m.beh.length];
+}
+function renderMeta(){
+  const total = META.reduce((s,m) => s + m.beh.length, 0);
+  const done = META.reduce((s,m) => s + metaProgress(m)[0], 0);
+  const rows = META.map(m => {
+    const [d,t] = metaProgress(m);
+    const full = d === t;
+    return `<div class="meta-item ${full ? 'complete' : ''} ${state.openMeta === m.id ? 'open' : ''}" id="meta-${m.id}">
+      <button class="meta-head" data-mtoggle="${m.id}">
+        <div class="m-check">✓</div>
+        <div class="m-body"><div class="m-title">${m.name}</div></div>
+        <div class="m-prog">${d}/${t}</div>
+        <svg class="u-chev" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="meta-detail">
+        <p class="m-def">${m.def}</p>
+        ${m.beh.map((b,i) => `<div class="elem meta-elem"><label>
+          <input type="checkbox" data-m="${m.id}" data-i="${i}" ${state.metaChecked[m.id + ':' + i] ? 'checked' : ''}>
+          <div class="e-title">${b}</div>
+        </label></div>`).join('')}
+        <p class="m-note"><b>Kaitan dengan SKKNI:</b> ${m.skkni}</p>
+        <p class="m-note"><b>Sumber:</b> ${m.src}</p>
+      </div>
+    </div>`;
+  }).join('');
+  $('#metaSection').className = 'meta-sec' + (state.metaOpen ? ' open' : '');
+  $('#metaSection').innerHTML = `
+    <button class="meta-top" id="metaToggle">
+      <div>
+        <div class="meta-title">Kompetensi Pelengkap <span class="meta-badge">di luar SKKNI</span></div>
+        <div class="meta-sub">Enam kompetensi modern yang tidak (atau belum) tercakup standar — pelengkap, bukan bagian dari asesmen jenjang BNSP di atas.</div>
+      </div>
+      <div class="meta-right">
+        <span class="meta-count">${done}/${total} perilaku</span>
+        <svg class="u-chev" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </button>
+    <div class="meta-body">${rows}</div>`;
+  $('#metaToggle').addEventListener('click', () => {
+    state.metaOpen = !state.metaOpen; save();
+    $('#metaSection').classList.toggle('open', state.metaOpen);
+  });
+  document.querySelectorAll('[data-mtoggle]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.mtoggle;
+    state.openMeta = state.openMeta === id ? null : id;
+    b.closest('.meta-item').classList.toggle('open');
+  }));
+  document.querySelectorAll('.meta-elem input').forEach(cb => cb.addEventListener('change', () => {
+    const key = cb.dataset.m + ':' + cb.dataset.i;
+    if (cb.checked) state.metaChecked[key] = true; else delete state.metaChecked[key];
+    save();
+    const m = metaOf[cb.dataset.m];
+    const el = document.getElementById('meta-' + m.id);
+    const [d,t] = metaProgress(m);
+    el.classList.toggle('complete', d === t);
+    el.querySelector('.m-prog').textContent = `${d}/${t}`;
+    const doneAll = META.reduce((s,mm) => s + metaProgress(mm)[0], 0);
+    document.querySelector('.meta-count').textContent = `${doneAll}/${total} perilaku`;
+    renderSidebar(); // refresh role cards' pelengkap readiness
+  }));
+}
+
+/* ---------- image report export ---------- */
+function cvar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888'; }
+function wheelSvgString(){
+  const svg = document.querySelector('#wheelWrap svg').cloneNode(true);
+  const resolve = s => s.replace(/var\((--[\w-]+)\)/g, (_,v) => cvar(v));
+  svg.querySelectorAll('*').forEach(el => {
+    ['fill','stroke'].forEach(a => {
+      const v = el.getAttribute(a);
+      if (v && v.includes('var(')) el.setAttribute(a, resolve(v));
+    });
+  });
+  // inline the page CSS the wheel depends on, with theme colors baked in
+  const st = document.createElementNS('http://www.w3.org/2000/svg','style');
+  st.textContent = `
+    text{font-family:'Segoe UI',system-ui,sans-serif}
+    .ring-label{font-size:10px;font-weight:800;fill:${cvar('--muted')};paint-order:stroke;stroke:${cvar('--surface')};stroke-width:4px;stroke-linejoin:round}
+    .start-label{font-size:8px;letter-spacing:1.2px;fill:${cvar('--accent-text')}}
+    .cell-check{font-size:12px;font-weight:800;fill:#fff}
+    .hub-roman{font-size:34px;font-weight:800;fill:${cvar('--text')}}
+    .hub-label{font-size:10px;font-weight:700;letter-spacing:1.2px;fill:${cvar('--faint')}}
+    .hub-sub{font-size:11px;fill:${cvar('--muted')}}
+    .cat-label{font-size:10px;font-weight:700;opacity:.85}
+    .cell.sel{stroke:${cvar('--text')};stroke-width:1.6}`;
+  svg.insertBefore(st, svg.firstChild);
+  svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  svg.setAttribute('width','968'); svg.setAttribute('height','968');
+  return new XMLSerializer().serializeToString(svg);
+}
+function drawBar(x, bx, by, bw, bh, frac, color){
+  x.fillStyle = cvar('--surface2'); x.beginPath(); x.roundRect(bx,by,bw,bh,bh/2); x.fill();
+  if (frac > 0){ x.fillStyle = color; x.beginPath(); x.roundRect(bx,by,Math.max(bh,bw*Math.min(1,frac)),bh,bh/2); x.fill(); }
+}
+function exportImage(){
+  const img = new Image();
+  img.onload = () => {
+    const scale = 2, W = 1000, H = 1420;
+    const c = document.createElement('canvas'); c.width = W*scale; c.height = H*scale;
+    const x = c.getContext('2d'); x.scale(scale,scale);
+    const F = (w,s) => `${w} ${s}px 'Segoe UI', system-ui, sans-serif`;
+    x.fillStyle = cvar('--bg'); x.fillRect(0,0,W,H);
+    x.fillStyle = cvar('--surface');
+    x.beginPath(); x.roundRect(24,24,W-48,H-48,20); x.fill();
+    x.strokeStyle = cvar('--border'); x.stroke();
+    const L = 64, R = W-64;
+    // header
+    x.fillStyle = cvar('--text'); x.font = F(800,26); x.fillText('JenjangHR', L, 84);
+    x.fillStyle = cvar('--muted'); x.font = F(400,13);
+    x.fillText('Peta Pengembangan Karier HR di Indonesia Berbasis Kompetensi SKKNI', L, 106);
+    x.textAlign = 'right'; x.fillStyle = cvar('--faint');
+    x.fillText(new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}), R, 84);
+    x.textAlign = 'left';
+    // estimate
+    const best = estimate();
+    x.fillStyle = cvar('--faint'); x.font = F(700,11); x.fillText('ESTIMASI JENJANG SAAT INI', L, 152);
+    x.fillStyle = cvar('--text'); x.font = F(800,30);
+    x.fillText(best ? `Jenjang ${best.roman} — ${best.okupasi}` : 'Belum ada jenjang terpenuhi', L, 188);
+    // wheel
+    x.drawImage(img, (W-640)/2, 208, 640, 640);
+    // level progress
+    let y = 892;
+    x.fillStyle = cvar('--faint'); x.font = F(700,11); x.fillText('PROGRES JENJANG KKNI', L, y); y += 20;
+    DATA.levels.forEach(Lv => {
+      const s = levelStats(Lv);
+      x.fillStyle = cvar('--text'); x.font = F(600,13);
+      x.fillText(`${Lv.roman} · ${Lv.okupasi}`, L, y+13);
+      drawBar(x, L+330, y+3, R-L-330-70, 10, s.pct/100, s.satisfied ? cvar('--ok') : cvar('--accent'));
+      x.textAlign = 'right'; x.fillStyle = s.satisfied ? cvar('--ok') : cvar('--muted'); x.font = F(700,12);
+      x.fillText(s.satisfied ? '✓ penuh' : s.pct+'%', R, y+13); x.textAlign = 'left';
+      y += 30;
+    });
+    // role recommendations
+    y += 26;
+    x.fillStyle = cvar('--faint'); x.font = F(700,11); x.fillText('REKOMENDASI PERAN', L, y); y += 10;
+    const rm = roleMatches();
+    if (!rm.length){
+      x.fillStyle = cvar('--muted'); x.font = F(400,13);
+      x.fillText('Belum ada — centang kompetensi terlebih dahulu.', L, y+18); y += 30;
+    }
+    rm.forEach(r => {
+      y += 24;
+      x.fillStyle = cvar('--text'); x.font = F(700,14); x.fillText(r.name, L, y);
+      x.textAlign = 'right'; x.fillStyle = cvar('--accent-text'); x.fillText(Math.round(r.score*100)+'%', R, y);
+      x.textAlign = 'left';
+      y += 8; drawBar(x, L, y, R-L, 8, r.score, cvar('--accent'));
+      y += 18; x.fillStyle = cvar('--amber'); x.font = F(600,11);
+      x.fillText(`Pelengkap ${Math.round(roleMetaScore(r)*100)}%: ` + r.meta.map(id => metaOf[id].short).join(' · '), L, y);
+      y += 6;
+    });
+    // pelengkap summary
+    y += 30;
+    const mt = META.reduce((s,m) => s+m.beh.length, 0), md = META.reduce((s,m) => s+metaProgress(m)[0], 0);
+    x.fillStyle = cvar('--amber'); x.font = F(700,12);
+    x.fillText(`Kompetensi Pelengkap (di luar SKKNI): ${md}/${mt} perilaku`, L, y);
+    // footer
+    x.fillStyle = cvar('--faint'); x.font = F(400,11);
+    x.fillText('Alat bantu refleksi karier HR, dibuat oleh Agoes Santosa — bukan pengganti asesmen resmi BNSP.', L, H-72);
+    x.fillText('Sumber: SKKNI No. 149/2020 & Kepmenaker No. 297/2020', L, H-54);
+    c.toBlob(b => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b); a.download = 'jenjanghr-laporan.png'; a.click();
+      toast('Gambar laporan tersimpan');
+    });
+  };
+  img.onerror = () => toast('Gagal membuat gambar');
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(wheelSvgString());
+}
+$('#btnImage').addEventListener('click', exportImage);
+
 /* ---------- toolbar ---------- */
 $('#btnExport').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({app:'jenjanghr',v:1,checked:state.checked},null,1)],{type:'application/json'});
+  const blob = new Blob([JSON.stringify({app:'jenjanghr',v:1,checked:state.checked,metaChecked:state.metaChecked},null,1)],{type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'jenjanghr-progres.json'; a.click();
   toast('Progres diekspor');
@@ -581,14 +849,16 @@ $('#fileImport').addEventListener('change', e => {
     try {
       const j = JSON.parse(r.result);
       if (j.app !== 'jenjanghr' || !j.checked) throw 0;
-      state.checked = j.checked; save(); renderAll(); toast('Progres berhasil diimpor');
+      state.checked = j.checked;
+      state.metaChecked = j.metaChecked || {};
+      save(); renderAll(); toast('Progres berhasil diimpor');
     } catch(_) { toast('File tidak valid'); }
   };
   r.readAsText(f); e.target.value = '';
 });
 $('#btnReset').addEventListener('click', () => {
   if (confirm('Hapus semua centangan dan mulai dari awal?')){
-    state.checked = {}; save(); renderAll(); toast('Asesmen dimulai ulang');
+    state.checked = {}; state.metaChecked = {}; save(); renderAll(); toast('Asesmen dimulai ulang');
   }
 });
 
@@ -606,7 +876,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !onboardEl
 $('#btnHelp').addEventListener('click', openOnboard);
 
 /* ---------- boot ---------- */
-function renderAll(){ renderSidebar(); renderWheel(); renderStrip(); renderDetail(); }
+function renderAll(){ renderSidebar(); renderWheel(); renderStrip(); renderDetail(); renderMeta(); }
 renderAll();
 if (!state.onboarded) openOnboard();
 </script>
