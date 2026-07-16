@@ -177,6 +177,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .lv-jump{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .jump{text-align:left;font-size:12.5px;font-weight:600;padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface);transition:all .15s}
 .jump:hover{border-color:var(--accent);color:var(--accent-text)}
+/* first-visit spotlight: dim everything, highlight the starting cell */
+body.spotlight::after{content:'';position:fixed;inset:0;background:rgba(15,12,8,.55);z-index:30;pointer-events:none}
+body.spotlight .center{position:relative;z-index:35}
+@keyframes cellPulse{0%,100%{opacity:1}50%{opacity:.3}}
+.cell.pulse{animation:cellPulse 1.1s ease-in-out infinite}
+.spot-tip{position:absolute;z-index:40;background:var(--text);color:var(--bg);padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;max-width:250px;line-height:1.4;transform:translate(-50%,-116%);box-shadow:0 8px 30px rgba(0,0,0,.35);pointer-events:none}
+.spot-tip span{display:block;font-weight:400;font-size:11.5px;margin-top:3px;opacity:.85}
+.spot-tip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:var(--text)}
 .modal-overlay{position:fixed;inset:0;background:rgba(20,16,12,.45);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:50;padding:20px}
 .modal-overlay[hidden]{display:none}
 .modal{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.25);max-width:480px;width:100%;padding:28px;max-height:90vh;overflow-y:auto}
@@ -793,7 +801,7 @@ function exportImage(){
       x.fillText(`${Lv.roman} · ${Lv.okupasi}`, L, y+13);
       drawBar(x, L+330, y+3, R-L-330-70, 10, s.pct/100, s.satisfied ? cvar('--ok') : cvar('--accent'));
       x.textAlign = 'right'; x.fillStyle = s.satisfied ? cvar('--ok') : cvar('--muted'); x.font = F(700,12);
-      x.fillText(s.satisfied ? '✓ penuh' : s.pct+'%', R, y+13); x.textAlign = 'left';
+      x.fillText(s.satisfied ? '✓ Kompeten' : s.pct+'%', R, y+13); x.textAlign = 'left';
       y += 30;
     });
     // role recommendations
@@ -862,12 +870,45 @@ $('#btnReset').addEventListener('click', () => {
   }
 });
 
+/* ---------- first-visit spotlight ---------- */
+function showSpotlight(){
+  const wrap = $('#wheelWrap'), svg = wrap.querySelector('svg');
+  const cell = svg && svg.querySelector('.cell[data-p="8"][data-l="3"]');
+  if (!cell) return;
+  cell.classList.add('pulse');
+  document.body.classList.add('spotlight');
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // centroid of the target cell (pilar 8 = Administrasi & SI SDM, ring III) in wrap coords
+  const spine = 26, wedge = (360 - spine) / DATA.pillars.length;
+  const a = spine/2 + 8*wedge + wedge/2, r = 74 + 13;
+  const th = (a - 90) * Math.PI / 180;
+  const sr = svg.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+  const scale = sr.width / 484;
+  const px = sr.left - wr.left + (242 + r*Math.cos(th)) * scale;
+  const py = sr.top - wr.top + (242 + r*Math.sin(th)) * scale;
+  const tip = document.createElement('div');
+  tip.className = 'spot-tip';
+  tip.style.left = px + 'px'; tip.style.top = py + 'px';
+  tip.innerHTML = 'Mulai di sini! 👇<span>Klik sel <b>Administrasi &amp; SI SDM · Jenjang III</b> — titik awal umum karier HR — lalu centang elemen kompetensinya di panel kanan.</span>';
+  wrap.appendChild(tip);
+  setTimeout(() => {
+    document.addEventListener('click', () => {
+      document.body.classList.remove('spotlight');
+      const t = document.querySelector('.spot-tip'); if (t) t.remove();
+      const c = document.querySelector('.cell.pulse'); if (c) c.classList.remove('pulse');
+    }, { once: true, capture: true });
+  }, 150);
+}
+
 /* ---------- onboarding ---------- */
 const onboardEl = $('#onboard');
 function openOnboard(){ onboardEl.hidden = false; }
 function closeOnboard(){
   onboardEl.hidden = true;
-  if (!state.onboarded){ state.onboarded = true; save(); }
+  if (!state.onboarded){
+    state.onboarded = true; save();
+    showSpotlight();
+  }
 }
 $('#onboardX').addEventListener('click', closeOnboard);
 $('#onboardGo').addEventListener('click', closeOnboard);
