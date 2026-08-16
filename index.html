@@ -203,6 +203,87 @@ body.spotlight .m-wheel-wrap,body.spotlight .m-tabs{position:relative;z-index:35
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;transition:transform .3s;z-index:99}
 .toast.show{transform:translateX(-50%) translateY(0)}
 
+/* ============ guided journey (alternative onboarding path) ============ */
+body.guided-active .app,body.guided-active #mobileApp{display:none !important}
+#guidedFlow{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto}
+#guidedFlow[hidden]{display:none}
+.gj-stage{max-width:640px;margin:0 auto;padding:32px 20px 80px}
+.gj-screen{display:none}
+.gj-screen.active{display:block;animation:gjFade .2s ease}
+@keyframes gjFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.gj-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent-text);margin-bottom:8px}
+.gj-h1{font-size:23px;letter-spacing:-.4px;line-height:1.25;margin-bottom:8px}
+.gj-h1 em{font-style:normal;color:var(--accent-text)}
+.gj-lede{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:22px;max-width:52ch}
+.gj-brand-row{display:flex;align-items:center;gap:10px;margin-bottom:30px}
+.gj-path-cards{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.gj-path-card{display:flex;gap:14px;align-items:center;text-align:left;padding:17px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface);transition:all .15s;width:100%}
+.gj-path-card:hover{border-color:var(--accent)}
+.gj-path-card.primary{border-color:var(--accent);background:var(--accent-soft)}
+.gj-path-card .ic{font-size:21px;width:42px;height:42px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;flex-shrink:0}
+.gj-path-card .tt{font-size:14px;font-weight:700}
+.gj-path-card .ds{font-size:11.5px;color:var(--muted);margin-top:2px}
+.gj-stepper{display:flex;gap:6px;margin-bottom:20px}
+.gj-step-dot{flex:1;height:4px;border-radius:3px;background:var(--surface2)}
+.gj-step-dot.done{background:var(--ok)}
+.gj-step-dot.now{background:var(--accent)}
+.gj-role-list{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;margin-bottom:8px;padding-right:2px}
+.gj-role-card{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);text-align:left;width:100%}
+.gj-role-card:hover{border-color:var(--accent)}
+.gj-role-card.sel{border-color:var(--accent);background:var(--accent-soft)}
+.gj-role-card .nm{font-size:13px;font-weight:700}
+.gj-role-card .lv{font-size:10.5px;color:var(--faint);margin-top:2px}
+.gj-level-grid{display:flex;flex-direction:column;gap:10px}
+.gj-level-card{padding:14px 16px;border-radius:13px;border:1.5px solid var(--border);background:var(--surface);text-align:left;position:relative;width:100%}
+.gj-level-card:hover{border-color:var(--accent)}
+.gj-level-card.sel{border-color:var(--accent);background:var(--accent-soft)}
+.gj-level-card .rec{position:absolute;top:-9px;right:14px;background:var(--ok);color:#fff;font-size:9.5px;font-weight:800;padding:2px 9px;border-radius:99px}
+.gj-level-card .top{display:flex;align-items:baseline;gap:9px}
+.gj-level-card .rm{font-size:16px;font-weight:800}
+.gj-level-card .ok{font-size:13px;font-weight:700;color:var(--muted)}
+.gj-level-card .ds{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.gj-level-card .jb{font-size:10.5px;color:var(--faint);margin-top:7px}
+.gj-yoe-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.gj-yoe-chip{padding:10px 17px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface);font-size:13px;font-weight:700}
+.gj-yoe-chip:hover{border-color:var(--accent)}
+.gj-yoe-chip.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)}
+.gj-nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.gj-btn{padding:10px 20px;border-radius:11px;font-weight:700;font-size:13px;transition:opacity .15s}
+.gj-btn.primary{background:var(--text);color:var(--bg)}
+.gj-btn.primary:disabled{opacity:.35;cursor:not-allowed}
+.gj-btn.primary:not(:disabled):hover{opacity:.85}
+.gj-btn.ghost{color:var(--muted)}
+.gj-btn.ghost:hover{color:var(--text)}
+.gj-assess-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.gj-phase-tag{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 10px;border-radius:99px}
+.gj-phase-tag.fondasi{background:var(--accent-soft);color:var(--accent-text)}
+.gj-phase-tag.jalur{background:var(--surface2);color:var(--muted)}
+.gj-step-count{font-size:11.5px;color:var(--faint);font-weight:700}
+.gj-unit-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-top:14px}
+.gj-unit-card .pillar-row{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.gj-unit-card .pillar-row .dot{width:9px;height:9px;border-radius:3px}
+.gj-unit-card h2{font-size:16px;letter-spacing:-.2px;line-height:1.35;margin-bottom:8px}
+.gj-unit-card .desc{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed var(--border)}
+.gj-result-hero{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;margin-bottom:16px}
+.gj-result-hero .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--faint)}
+.gj-result-hero .rm{font-size:30px;font-weight:800;letter-spacing:-.6px;margin:4px 0 2px}
+.gj-result-hero .okc{font-size:13px;color:var(--muted)}
+.gj-result-hero .note{margin-top:11px;padding-top:11px;border-top:1px dashed var(--border);font-size:11px;color:var(--faint)}
+.gj-gap-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:17px;margin-bottom:12px}
+.gj-gap-card h3{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);margin-bottom:10px}
+.gj-gap-bar-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:700;margin-bottom:10px}
+.gj-gap-list{list-style:none}
+.gj-gap-list li{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:12px}
+.gj-gap-list .gdot{width:7px;height:7px;border-radius:50%;background:var(--amber);margin-top:5px;flex-shrink:0}
+.gj-empty-gap{font-size:12px;color:var(--ok);font-weight:600}
+.gj-role-match{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--border);font-size:12.5px}
+.gj-role-match:last-child{border-bottom:none}
+.gj-role-match .pct{font-weight:800;color:var(--accent-text);white-space:nowrap}
+.gj-pelengkap-teaser{border:1.5px dashed var(--amber);border-radius:13px;padding:13px 15px;background:color-mix(in srgb, var(--amber-soft) 35%, transparent);font-size:11.5px;color:var(--muted);margin-bottom:16px}
+.gj-pelengkap-teaser b{color:var(--amber)}
+.gj-cta-map{display:block;width:100%;padding:13px;border-radius:12px;background:var(--text);color:var(--bg);font-weight:700;font-size:13.5px;text-align:center;margin-top:6px}
+.gj-quickstart{font-size:11px;color:var(--faint);text-align:center;margin-top:20px}
+
 /* ============ responsive (tablet: stack the 3-col desktop grid) ============ */
 @media(max-width:1020px){
   .app{grid-template-columns:1fr;height:auto}
@@ -353,6 +434,76 @@ body.spotlight .m-wheel-wrap,body.spotlight .m-tabs{position:relative;z-index:35
       <span>Progres tersimpan otomatis secara lokal — tidak ada yang dikirim ke server. Gunakan Ekspor/Impor untuk memindahkannya antar perangkat.</span></div>
     </div>
     <button class="modal-cta" id="onboardGo">Mulai asesmen →</button>
+  </div>
+</div>
+
+<div id="guidedFlow" hidden>
+  <div class="gj-stage">
+
+    <div class="gj-screen active" id="gj-landing">
+      <div class="gj-brand-row"><div class="brand-mark">J</div><b>JenjangHR</b></div>
+      <div class="gj-eyebrow">Mulai Asesmen</div>
+      <h1 class="gj-h1">Bagaimana Anda ingin <em>memulai</em>?</h1>
+      <p class="gj-lede">Ceritakan sedikit tentang peran Anda — kami susun jalur asesmen yang lebih singkat dan relevan, dibanding langsung menghadapi seluruh peta kompetensi.</p>
+      <div class="gj-path-cards">
+        <button class="gj-path-card primary" id="gjGoGuided">
+          <div class="ic">🧭</div>
+          <div><div class="tt">Pandu saya</div><div class="ds">3 pertanyaan singkat, lalu asesmen bertahap sesuai peran &amp; target Anda</div></div>
+        </button>
+        <button class="gj-path-card" id="gjGoMap">
+          <div class="ic">🗺️</div>
+          <div><div class="tt">Langsung ke peta lengkap</div><div class="ds">Untuk yang sudah tahu SKKNI — jelajahi semua 9 kelompok fungsi sendiri</div></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="gj-screen" id="gj-role">
+      <div class="gj-stepper"><div class="gj-step-dot now"></div><div class="gj-step-dot"></div><div class="gj-step-dot"></div></div>
+      <div class="gj-eyebrow">Pertanyaan 1 dari 3</div>
+      <h1 class="gj-h1">Apa peran Anda <em>saat ini</em>?</h1>
+      <p class="gj-lede">Ini menentukan kompetensi pilihan mana yang akan kami tanyakan — bukan seluruh 61 unit.</p>
+      <div class="gj-role-list" id="gjRoleList"></div>
+      <div class="gj-nav-row"><button class="gj-btn ghost" id="gjBackToLanding">← Kembali</button><button class="gj-btn primary" id="gjToLevel" disabled>Lanjut →</button></div>
+    </div>
+
+    <div class="gj-screen" id="gj-level">
+      <div class="gj-stepper"><div class="gj-step-dot done"></div><div class="gj-step-dot now"></div><div class="gj-step-dot"></div></div>
+      <div class="gj-eyebrow">Pertanyaan 2 dari 3</div>
+      <h1 class="gj-h1">Jenjang mana yang ingin <em>Anda tuju</em>?</h1>
+      <p class="gj-lede" id="gjLevelLede">Pilih target Anda.</p>
+      <div class="gj-level-grid" id="gjLevelGrid"></div>
+      <div class="gj-nav-row"><button class="gj-btn ghost" id="gjBackToRole">← Kembali</button><button class="gj-btn primary" id="gjToYoe" disabled>Lanjut →</button></div>
+    </div>
+
+    <div class="gj-screen" id="gj-yoe">
+      <div class="gj-stepper"><div class="gj-step-dot done"></div><div class="gj-step-dot done"></div><div class="gj-step-dot now"></div></div>
+      <div class="gj-eyebrow">Pertanyaan 3 dari 3</div>
+      <h1 class="gj-h1">Berapa lama Anda <em>berkarier</em> di HR?</h1>
+      <p class="gj-lede">Hanya untuk konteks di laporan akhir — jawaban Anda pada setiap kompetensi tetap yang menentukan hasil.</p>
+      <div class="gj-yoe-row" id="gjYoeRow"></div>
+      <div class="gj-nav-row"><button class="gj-btn ghost" id="gjBackToLevel">← Kembali</button><button class="gj-btn primary" id="gjToAssess" disabled>Mulai asesmen →</button></div>
+    </div>
+
+    <div class="gj-screen" id="gj-assess">
+      <div class="gj-assess-head">
+        <span class="gj-phase-tag" id="gjPhaseTag"></span>
+        <span class="gj-step-count" id="gjStepCount"></span>
+      </div>
+      <div class="gj-stepper" id="gjAssessStepper"></div>
+      <div class="gj-unit-card" id="gjUnitCard"></div>
+      <div class="gj-nav-row"><button class="gj-btn ghost" id="gjAssessBack">← Kembali</button><button class="gj-btn primary" id="gjAssessNext">Lanjut →</button></div>
+    </div>
+
+    <div class="gj-screen" id="gj-results">
+      <div class="gj-eyebrow">Hasil Asesmen Terpandu Anda</div>
+      <h1 class="gj-h1">Ini <em>progres awal</em> Anda</h1>
+      <div class="gj-result-hero" id="gjResultHero"></div>
+      <div class="gj-gap-card" id="gjGapTarget"></div>
+      <div class="gj-gap-card" id="gjGapRoles"></div>
+      <div class="gj-pelengkap-teaser">🧩 <b>Kompetensi Pelengkap</b> (business acumen, AI, people analytics, dll.) belum termasuk asesmen singkat ini — tersedia terpisah di peta lengkap, ditandai jelas "di luar SKKNI".</div>
+      <button class="gj-cta-map" id="gjToMapFinal">Lihat peta lengkap saya →</button>
+    </div>
+
   </div>
 </div>
 
@@ -1076,13 +1227,193 @@ document.querySelectorAll('[data-relay]').forEach(b => b.addEventListener('click
   document.getElementById(b.dataset.relay).click();
 }));
 
+/* ---------- guided journey (alternative onboarding path) ---------- */
+const GJ_LV_LABEL = {3:'III',4:'IV',5:'V',6:'VI',7:'VII'};
+let GJ = { role:null, levelId:null, yoe:null, seq:[], idx:0 };
+
+function gjFondasiUnits(){
+  const l3 = DATA.levels.find(l=>l.id===3), l4 = DATA.levels.find(l=>l.id===4);
+  return [...new Set([...l3.inti, ...l4.inti])];
+}
+function gjJourneyUnits(role, levelId){
+  const L = DATA.levels.find(l=>l.id===levelId);
+  const pool = new Set(L.allUnits);
+  const roleAtLevel = role ? role.units.filter(u => pool.has(u)) : [];
+  const combined = [...new Set([...L.inti, ...roleAtLevel])];
+  const fondasi = gjFondasiUnits();
+  const jalur = combined.filter(u => !fondasi.includes(u));
+  return { fondasi, jalur, level: L };
+}
+function gjShow(id){
+  document.querySelectorAll('#guidedFlow .gj-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  $('#guidedFlow').scrollTop = 0;
+}
+function gjOpen(){
+  document.body.classList.add('guided-active');
+  $('#guidedFlow').hidden = false;
+  gjShow('gj-landing');
+}
+function gjCloseToMap(){
+  $('#guidedFlow').hidden = true;
+  document.body.classList.remove('guided-active');
+}
+
+$('#gjGoMap').addEventListener('click', () => { gjCloseToMap(); openOnboard(); });
+$('#gjGoGuided').addEventListener('click', () => { gjRenderRoleList(); gjShow('gj-role'); });
+
+function gjRenderRoleList(){
+  $('#gjRoleList').innerHTML = ROLES.map(r => `
+    <button class="gj-role-card ${GJ.role && GJ.role.name===r.name ? 'sel' : ''}" data-r="${esc(r.name)}">
+      <div><div class="nm">${esc(r.name)}</div><div class="lv">Jenjang ${r.lv}</div></div>
+      <div style="color:var(--faint)">→</div>
+    </button>`).join('');
+  document.querySelectorAll('.gj-role-card').forEach(b => b.addEventListener('click', () => {
+    GJ.role = ROLES.find(r => r.name === b.dataset.r);
+    gjRenderRoleList();
+    $('#gjToLevel').disabled = false;
+  }));
+}
+$('#gjBackToLanding').addEventListener('click', () => gjShow('gj-landing'));
+$('#gjToLevel').addEventListener('click', () => { gjRenderLevelGrid(); gjShow('gj-level'); });
+
+function gjRenderLevelGrid(){
+  $('#gjLevelLede').textContent = `Pilih target Anda — untuk peran "${GJ.role.name}", jenjang umum adalah ${GJ.role.lv}.`;
+  const parts = GJ.role.lv.split('–').map(r => Number(Object.keys(GJ_LV_LABEL).find(k => GJ_LV_LABEL[k]===r)));
+  const lo = Math.min(...parts), hi = Math.max(...parts);
+  const recommended = new Set(DATA.levels.map(l=>l.id).filter(id => id>=lo && id<=hi));
+  $('#gjLevelGrid').innerHTML = DATA.levels.map(L => `
+    <button class="gj-level-card ${GJ.levelId===L.id ? 'sel':''}" data-l="${L.id}">
+      ${recommended.has(L.id) ? '<span class="rec">Umum untuk peran ini</span>' : ''}
+      <div class="top"><span class="rm">${L.roman}</span><span class="ok">${esc(L.okupasi)}</span></div>
+      <div class="ds">${esc(L.deskripsi)}</div>
+      <div class="jb">Contoh jabatan: ${L.jabatan.slice(0,3).map(esc).join(', ')}</div>
+    </button>`).join('');
+  document.querySelectorAll('.gj-level-card').forEach(b => b.addEventListener('click', () => {
+    GJ.levelId = +b.dataset.l;
+    gjRenderLevelGrid();
+    $('#gjToYoe').disabled = false;
+  }));
+}
+$('#gjBackToRole').addEventListener('click', () => gjShow('gj-role'));
+$('#gjToYoe').addEventListener('click', () => { gjRenderYoe(); gjShow('gj-yoe'); });
+
+function gjRenderYoe(){
+  const opts = ['< 2 tahun','2–5 tahun','6–10 tahun','> 10 tahun'];
+  $('#gjYoeRow').innerHTML = opts.map(o => `<button class="gj-yoe-chip ${GJ.yoe===o?'sel':''}" data-y="${o}">${o}</button>`).join('');
+  document.querySelectorAll('.gj-yoe-chip').forEach(b => b.addEventListener('click', () => {
+    GJ.yoe = b.dataset.y; gjRenderYoe(); $('#gjToAssess').disabled = false;
+  }));
+}
+$('#gjBackToLevel').addEventListener('click', () => gjShow('gj-level'));
+$('#gjToAssess').addEventListener('click', () => { gjBuildSequence(); gjShow('gj-assess'); gjRenderAssess(); });
+
+function gjBuildSequence(){
+  const { fondasi, jalur } = gjJourneyUnits(GJ.role, GJ.levelId);
+  GJ.seq = [...fondasi.map(u=>({u,phase:'fondasi'})), ...jalur.map(u=>({u,phase:'jalur'}))];
+  GJ.idx = 0;
+  state.activeLevel = GJ.levelId; save();
+}
+function gjRenderAssess(){
+  const step = GJ.seq[GJ.idx];
+  const u = unitOf(step.u);
+  const p = DATA.pillars[pillarOfUnit[step.u]];
+  state.pillar = p.idx; save(); // keep the real app's own navigation state in sync as we go
+  $('#gjPhaseTag').textContent = step.phase==='fondasi' ? '🌱 Fondasi' : `🎯 Jalur Anda — ${GJ.role.name}`;
+  $('#gjPhaseTag').className = 'gj-phase-tag ' + step.phase;
+  $('#gjStepCount').textContent = `Unit ${GJ.idx+1} dari ${GJ.seq.length}`;
+  $('#gjAssessStepper').innerHTML = GJ.seq.map((s,i) => `<div class="gj-step-dot ${i<GJ.idx?'done':i===GJ.idx?'now':''}"></div>`).join('');
+  const target = DATA.levels.find(l=>l.id===GJ.levelId);
+  const elems = u.elemen.map((e,i) => `
+    <div class="elem"><label>
+      <input type="checkbox" data-u="${step.u}" data-i="${i}" ${state.checked[elemKey(step.u,i)]?'checked':''}>
+      <div><div class="e-title">${esc(e.title)}</div><ul>${e.kuk.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+    </label></div>`).join('');
+  $('#gjUnitCard').innerHTML = `
+    <div class="pillar-row"><span class="dot" style="background:${p.color}"></span>${esc(p.name)} · Jenjang ${target.roman}${target.intiSet.has(step.u) ? ' · Inti' : ''}</div>
+    <h2>${esc(u.judul)}</h2>
+    <div class="desc">${esc(u.deskripsi)}</div>
+    ${elems}`;
+  document.querySelectorAll('#gjUnitCard .elem input').forEach(cb => cb.addEventListener('change', () => {
+    const key = elemKey(cb.dataset.u, +cb.dataset.i);
+    if (cb.checked) state.checked[key] = true; else delete state.checked[key];
+    save();
+    // same update chain the main app uses on every checkbox change — the wheel/sidebar are already live by the time results show
+    renderSidebar(); renderWheel(); renderStrip(); renderDetail(); renderMeta();
+    renderMobileHero(); renderMobileWheel(); renderMobileChips();
+  }));
+  $('#gjAssessBack').textContent = GJ.idx===0 ? '← Ubah jawaban awal' : '← Kembali';
+}
+$('#gjAssessBack').addEventListener('click', () => {
+  if (GJ.idx===0){ gjShow('gj-yoe'); gjRenderYoe(); } else { GJ.idx--; gjRenderAssess(); }
+});
+$('#gjAssessNext').addEventListener('click', () => {
+  if (GJ.idx < GJ.seq.length-1){ GJ.idx++; gjRenderAssess(); }
+  else { gjRenderResults(); gjShow('gj-results'); }
+});
+
+/* Scored only against units THIS guided journey actually asked about — an unasked unit means
+   "no data," not "doesn't have it," so it must never count against a role's match percentage.
+   (Separate from the main sidebar's roleMatches(), which fairly uses full history over time.) */
+const GJ_MIN_ASKED = 3;
+function gjRoleScore(r){
+  const askedSet = new Set(GJ.seq.map(s => s.u));
+  const asked = r.units.filter(u => askedSet.has(u));
+  if (!asked.length) return null;
+  const done = asked.filter(unitDone).length;
+  return { role: r, done, asked: asked.length, score: done/asked.length };
+}
+function gjRenderResults(){
+  const best = estimate();
+  const target = DATA.levels.find(l=>l.id===GJ.levelId);
+  const ts = levelStats(target);
+  const atTarget = best && best.id === target.id;
+
+  $('#gjResultHero').innerHTML = `
+    <div class="lbl">${atTarget ? 'Target Anda sudah terpenuhi' : 'Progres menuju target Anda'}</div>
+    <div class="rm">${atTarget ? '✓ Jenjang '+target.roman : ts.pct+'%'}</div>
+    <div class="okc">${atTarget ? target.okupasi : 'menuju Jenjang '+target.roman+' · '+target.okupasi}</div>
+    <div class="gj-gap-bar-row" style="margin:14px 0 0"></div>
+    <div style="height:8px;border-radius:5px;background:var(--surface2);overflow:hidden"><div style="height:100%;background:var(--accent);width:${ts.pct}%"></div></div>
+    ${best && !atTarget ? `<div class="note">🎉 Kompetensi Anda sudah membuktikan penuh Jenjang ${best.roman} — ${esc(best.okupasi)}</div>` : ''}
+    <div class="note">${GJ.yoe} pengalaman di HR</div>`;
+
+  const missingInti = target.inti.filter(u => !unitDone(u));
+  const gapHtml = missingInti.length
+    ? `<ul class="gj-gap-list">${missingInti.map(u => `<li><span class="gdot"></span>${esc(unitOf(u).judul)} <span style="color:var(--faint)">(Inti)</span></li>`).join('')}</ul>`
+    : `<div class="gj-empty-gap">✓ Semua unit inti Jenjang ${target.roman} sudah tercentang.</div>`;
+  $('#gjGapTarget').innerHTML = `
+    <h3>Rincian menuju Jenjang ${target.roman} · ${esc(target.okupasi)}</h3>
+    <div class="gj-gap-bar-row"><span>${ts.intiDone}/${ts.intiTotal} unit inti</span><span>${ts.pilihanDone}/${ts.pilihanNeed} pilihan</span></div>
+    ${gapHtml}`;
+
+  const roleRow = (m, isSelected) => `<div class="gj-role-match">
+      <span>${esc(m.role.name)}${isSelected ? ' <span style="color:var(--faint);font-weight:600">(peran Anda)</span>' : ''}</span>
+      <span class="pct">${Math.round(m.score*100)}% <span style="color:var(--faint);font-weight:600">(${m.done}/${m.asked})</span></span>
+    </div>`;
+  const selfScore = gjRoleScore(GJ.role);
+  const others = ROLES.filter(r => r.name !== GJ.role.name)
+    .map(gjRoleScore).filter(x => x && x.asked >= GJ_MIN_ASKED)
+    .sort((a,b) => b.score - a.score).slice(0,3);
+  $('#gjGapRoles').innerHTML = `<h3>Peran yang Anda pilih</h3>` +
+    (selfScore ? roleRow(selfScore, true) : `<div class="gj-empty-gap" style="color:var(--muted)">Belum ada unit peran ini yang ditanyakan.</div>`) +
+    `<h3 style="margin-top:16px">Peran lain yang juga cocok</h3>` +
+    (others.length ? others.map(m => roleRow(m, false)).join('')
+      : `<div class="gj-empty-gap" style="color:var(--muted)">Belum cukup data — asesmen singkat ini berfokus pada peran yang Anda pilih. Jelajahi peta lengkap untuk membandingkan peran lain.</div>`);
+}
+$('#gjToMapFinal').addEventListener('click', () => {
+  gjCloseToMap();
+  state.onboarded = true; save();
+  renderAll();
+});
+
 /* ---------- boot ---------- */
 function renderAll(){
   renderSidebar(); renderWheel(); renderStrip(); renderDetail(); renderMeta();
   renderMobileHero(); renderMobileWheel(); renderMobileChips();
 }
 renderAll();
-if (!state.onboarded) openOnboard();
+if (!state.onboarded) gjOpen();
 </script>
 </body>
 </html>
